@@ -445,6 +445,7 @@
       est.mejores[3] = Math.max(est.mejores[3] || 0, puntos);
       localStorage.setItem("shakeweek-v1", JSON.stringify(est));
     } catch (e) {}
+    window.ShakeRegistro?.puntuacion(3, puntos, true);
     estado = "resultados";
     mostrarMenu("resultados", { nota });
   }

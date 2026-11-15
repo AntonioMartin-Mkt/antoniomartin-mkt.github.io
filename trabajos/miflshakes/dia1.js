@@ -738,6 +738,7 @@
       est.mejores[1] = Math.max(est.mejores[1] || 0, puntos);
       localStorage.setItem("shakeweek-v1", JSON.stringify(est));
     } catch (e) { /* sin almacenamiento: no pasa nada */ }
+    window.ShakeRegistro?.puntuacion(1, puntos, true);
   }
 
   /* ---------------- Menús HTML ---------------- */

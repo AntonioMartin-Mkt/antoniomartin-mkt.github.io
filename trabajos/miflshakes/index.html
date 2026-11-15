@@ -406,14 +406,13 @@
   </div>
 </div>
 
+<script src="registro.js?v=202611151700"></script>
 <script src="juegos.js?v=202610301824"></script>
 <script>
 /* ---------------------------------------------------------
    Si conectas Google Sheets, pega aquí la URL de la
    implementación web de Apps Script (ver Codigo.gs).
    --------------------------------------------------------- */
-const SHEETS_URL = "";
-
 const { JUEGOS, jugar, enlazarTactil } = window.SHAKE;
 const $ = s => document.querySelector(s);
 const hoy = () => fecha(new Date());
@@ -426,10 +425,8 @@ function leer() { try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } 
 let est = Object.assign({ modo: "demo", usuario: null, demo: {}, campana: {}, mejores: {} }, leer());
 function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(est)); } catch (e) {} }
 
-function enviar(datos) {
-  if (!SHEETS_URL) return;
-  fetch(SHEETS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(datos) }).catch(() => {});
-}
+const API = window.ShakeRegistro;
+function recargar() { est = Object.assign({ modo: "demo", usuario: null, demo: {}, campana: {}, mejores: {} }, leer()); }
 
 // ---------- Lógica de la racha ----------
 function victorias() { return est.modo === "demo" ? est.demo : est.campana; }
@@ -476,7 +473,7 @@ function pintar() {
   $("#cupon").classList.toggle("cerrado", !completo);
   $("#codigo").textContent = completo ? codigo() : "SHAKE-XXXX";
   $("#textoCupon").textContent = completo
-    ? (est.modo === "demo" ? "Código de ejemplo (modo demo)." : "Enséñalo en caja. Válido 15 días. También te lo enviamos por email.")
+    ? (est.modo === "demo" ? "Código de ejemplo (modo demo)." : (API.conectado && !est.codigoServidor ? "Generando tu código… También te llegará por email." : "Un solo uso. Válido 30 días. También te lo hemos enviado por email."))
     : "Se desbloquea con los 5 sellos seguidos.";
   const abierto = JUEGOS.find(j => estado(j.id) === "abierto");
   $("#ctaJugar").disabled = !abierto;
@@ -484,6 +481,8 @@ function pintar() {
   if (est.usuario) { $("#ok").style.display = "block"; $("#ok").textContent = `¡Hola, ${est.usuario.nombre}! Ya estás dentro.`; }
 }
 function codigo() {
+  if (est.modo === "campana" && est.codigoServidor) return est.codigoServidor;
+  if (est.modo === "campana" && API.conectado) return "SHAKE-······";
   const base = (est.usuario?.email || "demo") + est.modo;
   let h = 7; for (const c of base) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return "SHAKE-" + h.toString(36).toUpperCase().slice(-5).padStart(5, "X");
@@ -496,13 +495,13 @@ const modal = $("#modal"), capa = $("#capa"), tarjeta = $("#tarjetaCapa");
 enlazarTactil($("#tactil"));
 
 function abrir(id) {
-  if (est.modo === "campana" && !est.usuario) {
-    avisar("Primero regístrate para que tu racha cuente.");
+  if (!est.usuario) {
+    avisar("Para jugar tienes que registrarte primero. Solo se hace una vez.");
     $("#registro").scrollIntoView({ behavior: "smooth" }); $("#form input[name=nombre]").focus({ preventScroll: true });
     return;
   }
   const juego = JUEGOS.find(j => j.id === id);
-  if (juego.enlace) { location.href = `${juego.enlace}?v=202611081945`; return; }
+  if (juego.enlace) { location.href = `${juego.enlace}?v=202611151700`; return; }
   actual = JUEGOS.find(j => j.id === id);
   $("#tituloJuego").textContent = `Día ${actual.id} · ${actual.dia}`;
   intro();
@@ -528,12 +527,15 @@ function terminar(r) {
   partida = null;
   const yaGanado = !!victorias()[actual.id];
   if (r.gana) {
-    if (!yaGanado) {
-      victorias()[actual.id] = hoy();
-      if (est.modo === "campana") enviar({ tipo: "victoria", email: est.usuario?.email, dia: actual.id, puntos: r.puntos, fecha: hoy() });
-    }
+    if (!yaGanado) victorias()[actual.id] = hoy();
     est.mejores[actual.id] = Math.max(est.mejores[actual.id] || 0, r.puntos);
     guardar(); pintar();
+    API.puntuacion(actual.id, r.puntos, true).then(res => {
+      recargar();
+      if (res.error === "racha" || res.error === "manana") avisar(res.error === "manana" ? "Ese día ya lo has superado hoy: el siguiente se abre mañana." : "Tu racha se rompió por saltarte un día. Empieza de nuevo por el lunes.");
+      if (res.error === "no_registrado") avisar("No encontramos tu registro. Vuelve a apuntarte para seguir jugando.");
+      pintar();
+    });
   }
   const completo = Object.keys(victorias()).length >= 5;
   const sig = JUEGOS.find(j => estado(j.id) === "abierto");
@@ -569,15 +571,21 @@ $("#ctaJugar").onclick = () => { const j = JUEGOS.find(j => estado(j.id) === "ab
 document.querySelectorAll("[data-modo]").forEach(b => b.onclick = () => {
   est.modo = b.dataset.modo; guardar(); avisar(revisarRacha()); pintar();
 });
-$("#form").addEventListener("submit", e => {
+$("#form").addEventListener("submit", async e => {
   e.preventDefault();
-  const f = e.target, nombre = f.nombre.value.trim(), email = f.email.value.trim();
-  const ok = $("#ok"); ok.style.display = "block"; ok.style.color = "";
-  if (!nombre || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { ok.style.color = "var(--rojoOsc)"; ok.textContent = "Revisa tu nombre y tu email."; return; }
-  if (!f.privacidad.checked) { ok.style.color = "var(--rojoOsc)"; ok.textContent = "Necesitamos que aceptes la política de privacidad y las bases."; return; }
-  est.usuario = { nombre, email, ofertas: f.ofertas.checked }; est.modo = "campana"; guardar();
-  enviar({ tipo: "registro", nombre, email, privacidad: true, ofertas: f.ofertas.checked, fecha: new Date().toISOString() });
-  avisar(""); pintar();
+  const f = e.target, nombre = f.nombre.value.trim(), email = f.email.value.trim().toLowerCase();
+  const ok = $("#ok"), boton = f.querySelector("button[type=submit]");
+  const decir = (t, error) => { ok.style.display = "block"; ok.style.color = error ? "var(--rojoOsc)" : ""; ok.textContent = t; };
+  if (!nombre || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return decir("Revisa tu nombre y tu email.", true);
+  if (!f.privacidad.checked) return decir("Necesitamos que aceptes la política de privacidad y las bases.", true);
+  boton.disabled = true; decir("Comprobando tu registro…");
+  const r = await API.registrar({ nombre, email, privacidad: true, ofertas: f.ofertas.checked });
+  boton.disabled = false;
+  if (!r.ok) return decir(r.error === "espera" ? "Un segundo… vuelve a pulsar el botón." : "No hemos podido registrarte. Revisa tu conexión e inténtalo de nuevo.", true);
+  est.usuario = { nombre: r.nombre || nombre, email, ofertas: r.ofertas ?? f.ofertas.checked };
+  if (!r.local) { est.campana = r.fechas || {}; if (r.codigo) est.codigoServidor = r.codigo; else delete est.codigoServidor; }
+  est.modo = "campana"; guardar(); avisar(""); pintar();
+  decir(r.yaRegistrado ? `Este email ya estaba registrado, ${est.usuario.nombre}. Recuperamos tu progreso: ¡a jugar!` : `¡Hola, ${est.usuario.nombre}! Ya estás dentro.`);
   $("#retos").scrollIntoView({ behavior: "smooth" });
 });
 $("#compartir").onclick = async () => {
@@ -599,7 +607,7 @@ $("#alta").addEventListener("submit", e => {
   e.preventDefault();
   const email = e.target.email.value.trim(), m = $("#msjAlta");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { m.textContent = "Revisa tu correo electrónico."; return; }
-  enviar({ tipo: "newsletter", email, fecha: new Date().toISOString() });
+  API.newsletter(email);
   m.textContent = "¡Dentro! Te enviamos tu 10% por email."; e.target.reset();
 });
 document.querySelectorAll("[data-legal]").forEach(a => a.addEventListener("click", e => {
@@ -607,6 +615,14 @@ document.querySelectorAll("[data-legal]").forEach(a => a.addEventListener("click
 }));
 
 avisar(revisarRacha());
+if (new URLSearchParams(location.search).has("registro") && !est.usuario) avisar("Para jugar tienes que registrarte primero. Solo se hace una vez.");
+// Si ya hay registro guardado en este navegador, lo comprobamos con la hoja
+if (est.usuario?.email && API.conectado) API.comprobar(est.usuario.email).then(r => {
+  if (!r.ok) return;
+  if (!r.registrado) { API.olvidarUsuario(); recargar(); avisar("Tu registro ya no existe. Vuelve a apuntarte para jugar."); }
+  else { est.campana = r.fechas || {}; if (r.codigo) est.codigoServidor = r.codigo; guardar(); }
+  pintar();
+});
 pintar();
 </script>
 </body>

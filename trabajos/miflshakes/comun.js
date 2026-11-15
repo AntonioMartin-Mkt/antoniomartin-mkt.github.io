@@ -142,6 +142,7 @@
       est.mejores[dia] = Math.max(est.mejores[dia] || 0, puntos);
       localStorage.setItem("shakeweek-v1", JSON.stringify(est));
     } catch (e) {}
+    window.ShakeRegistro?.puntuacion(dia, puntos, true);
   }
   const leerPref = (k, def) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? def; } catch (e) { return def; } };
   const guardarPref = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
