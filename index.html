@@ -211,6 +211,11 @@ footer{padding:28px clamp(16px,2.4vw,32px) 80px;display:flex;justify-content:spa
 .claves .t{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#8b8b88}
 .claves b{font-weight:500;font-size:14px;line-height:1.3}
 .claves p{font-size:13px;line-height:1.5;color:#3d3d3a}
+.claves .vacia{font-size:13px;color:#6d6d6a;padding:8px 2px}
+.live .bar .tabs{flex:1;display:flex;justify-content:center;gap:0;padding:0}
+.live .bar .tabs button{height:26px;padding:0 14px;font-size:12px;color:#6d6d6a;border-radius:7px;transition:background .2s,color .2s}
+.live .bar .tabs button:hover{color:#141414}
+.live .bar .tabs button[aria-selected="true"]{background:#fff;color:#141414;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 1px 3px rgba(0,0,0,.08)}
 @media (max-width:720px){
   .live.con-claves iframe{width:100%}
   .live.email.con-claves{max-width:720px}
@@ -588,19 +593,27 @@ function vistaDe(p){
   if (!/^https?:/i.test(e)) return "web";
   return "";
 }
+/* Páginas de un trabajo: una sola o varias en pestañas (p.paginas) */
+const paginasDe = p => (p.paginas && p.paginas.length) ? p.paginas : [{ nombre: "", enlace: p.enlace, claves: p.claves }];
+const listaClaves = cl => cl.length
+  ? cl.map((c,k)=>`<li><button type="button" data-clave="${k}"><span class="n">${k+1}</span><span class="t">${esc(c.tipo||"")}</span><b>${esc(c.titulo)}</b><p>${esc(c.texto)}</p></button></li>`).join("")
+  : `<li class="vacia">Esta página no tiene claves.</li>`;
 function ventanaViva(p){
-  const v = vistaDe(p), nombre = esc(p.enlace.split("/").filter(Boolean).pop());
-  const hayClaves = (p.claves || []).length && v !== "documento";
+  const v = vistaDe(p), pags = paginasDe(p), primera = pags[0];
+  const hayClaves = pags.some(g => (g.claves || []).length) && v !== "documento";
+  const centro = pags.length > 1
+    ? `<span class="tabs" role="tablist" aria-label="Páginas del trabajo">${pags.map((g,k)=>`<button type="button" role="tab" data-pag="${k}" aria-selected="${k === 0}">${esc(g.nombre)}</button>`).join("")}</span>`
+    : `<span>${esc(primera.enlace.split("/").filter(Boolean).pop())}</span>`;
   const info = hayClaves ? `<button class="info" id="c-info" type="button" aria-pressed="false" aria-controls="c-claves" aria-label="Ver las claves de este trabajo" title="Claves del trabajo">i</button>` : "";
-  const barra = `<div class="bar"><i></i><i></i><i></i><span>${nombre}</span>${info}<a href="${esc(p.enlace)}" target="_blank" rel="noopener" aria-label="Abrir en una pestaña nueva">↗</a></div>`;
+  const barra = `<div class="bar"><i></i><i></i><i></i>${centro}${info}<a id="c-abrir" href="${esc(primera.enlace)}" target="_blank" rel="noopener" aria-label="Abrir en una pestaña nueva">↗</a></div>`;
   const panel = hayClaves ? `<aside class="claves" id="c-claves" aria-label="Claves del trabajo" inert>
       <h3>Claves del trabajo</h3><p class="sub">Pulsa una clave para verla resaltada en la página.</p>
-      <ol>${p.claves.map((c,k)=>`<li><button type="button" data-clave="${k}"><span class="n">${k+1}</span><span class="t">${esc(c.tipo||"")}</span><b>${esc(c.titulo)}</b><p>${esc(c.texto)}</p></button></li>`).join("")}</ol>
+      <ol>${listaClaves(primera.claves || [])}</ol>
     </aside>` : "";
   const dentro = v === "documento"
     ? `<div class="pages" id="c-pages" tabindex="0" aria-label="Páginas del documento"><p class="wait">Cargando el documento…</p></div>`
-    : `<iframe src="${esc(p.enlace)}" title="${esc(p.titulo)}" loading="lazy"></iframe>`;
-  return `<div class="live ${v === "email" ? "email" : ""}">${barra}${dentro}${panel}</div><p class="hint">${v === "documento" ? "Desliza dentro de la ventana para pasar las páginas" : "Desliza dentro de la ventana para ver el trabajo completo"}</p>`;
+    : `<iframe src="${esc(primera.enlace)}" title="${esc(p.titulo)}" loading="lazy"></iframe>`;
+  return `<div class="live ${v === "email" ? "email" : ""}">${barra}${dentro}${panel}</div><p class="hint">${v === "documento" ? "Desliza dentro de la ventana para pasar las páginas" : pags.length > 1 ? "Cambia de página arriba y desliza dentro de la ventana para verla completa" : "Desliza dentro de la ventana para ver el trabajo completo"}</p>`;
 }
 /* PDF página a página dentro de la ventana (pdf.js se carga solo cuando hace falta) */
 const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
@@ -664,34 +677,46 @@ function pintarCaso(i){
 /* ---------- Claves del trabajo: la «i» amarilla resalta lo importante dentro de la página ---------- */
 const AMARILLO = "#FFD60A";
 function montarClaves(p){
-  const boton = $("c-info"), panel = $("c-claves");
-  if (!boton || !panel) return;
-  const marco = panel.parentElement.querySelector("iframe");
-  let activo = false;
+  const live = document.querySelector("#case-in .live"); if (!live) return;
+  const marco = live.querySelector("iframe"), boton = $("c-info"), panel = $("c-claves");
+  const pags = paginasDe(p);
+  let pag = 0, activo = false;
+  const claves = () => pags[pag].claves || [];
+  /* Pestañas: cambian la página de la ventana, su enlace ↗ y sus claves */
+  live.querySelectorAll("[data-pag]").forEach(t => t.addEventListener("click", () => {
+    const n = +t.dataset.pag; if (n === pag || !marco) return;
+    pag = n; abierto = null;
+    live.querySelectorAll("[data-pag]").forEach(o => o.setAttribute("aria-selected", +o.dataset.pag === n));
+    $("c-abrir").href = pags[n].enlace;
+    marco.src = pags[n].enlace;
+    if (panel) { panel.querySelector("ol").innerHTML = listaClaves(claves()); panel.scrollTop = 0; }
+  }));
+  if (!boton || !panel || !marco) return;
   /* Documento de dentro (mismo dominio). Si no se puede leer, la lista funciona igual sin resaltar. */
   const docDe = () => { try { return marco.contentDocument; } catch (e) { return null; } };
-  const objetivos = d => p.claves.map(c => c.donde ? [...d.querySelectorAll(c.donde)] : []);
+  const objetivos = d => claves().map(c => { try { return c.donde ? [...d.querySelectorAll(c.donde)] : []; } catch (e) { return []; } });
+  const visible = e => e.getBoundingClientRect().width > 0;
   function pintar(){
     const d = docDe(); if (!d || !d.body) return;
     quitar(d);
     const st = d.createElement("style"); st.id = "pf-claves-css";
     st.textContent = `.pf-on{outline:3px solid ${AMARILLO}!important;outline-offset:5px;border-radius:6px;transition:outline-color .3s,box-shadow .3s}
       .pf-flash{box-shadow:0 0 0 12px rgba(255,214,10,.35)!important}
-      .pf-n{position:absolute;z-index:99;width:28px;height:28px;border-radius:8px;background:${AMARILLO};color:#141414;font:600 13px/28px system-ui,sans-serif;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;border:0;padding:0}`;
+      .pf-n{position:absolute;z-index:2147483000;width:28px;height:28px;border-radius:8px;background:${AMARILLO};color:#141414;font:600 13px/28px system-ui,sans-serif;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;border:0;padding:0}`;
     d.head.appendChild(st);
     const capa = d.createElement("div"); capa.id = "pf-capa"; d.body.appendChild(capa);
-    const sx = d.defaultView.scrollX, sy = d.defaultView.scrollY, puestos = [];
+    const w = d.defaultView, sx = w.scrollX, sy = w.scrollY, puestos = [];
     objetivos(d).forEach((els, k) => {
       els.forEach(el => el.classList.add("pf-on"));
       /* El número va en la primera parte visible; si coincide con otro, se aparta a la derecha */
-      const el = els.find(e => e.getBoundingClientRect().width > 0); if (!el) return;
-      const r = el.getBoundingClientRect();
-      let top = Math.max(4, r.top + sy - 14), left = Math.max(4, r.left + sx - 14);
-      while (puestos.some(q => Math.abs(q[0] - top) < 30 && Math.abs(q[1] - left) < 30)) left += 34;
-      puestos.push([top, left]);
+      const el = els.find(visible); if (!el) return;
+      const r = el.getBoundingClientRect(), fijo = w.getComputedStyle(el).position === "fixed";
+      let top = Math.max(4, r.top + (fijo ? 0 : sy) - 14), left = Math.max(4, r.left + (fijo ? 0 : sx) - 14);
+      while (puestos.some(q => q[2] === fijo && Math.abs(q[0] - top) < 30 && Math.abs(q[1] - left) < 30)) left += 34;
+      puestos.push([top, left, fijo]);
       const n = d.createElement("button"); n.className = "pf-n"; n.type = "button"; n.textContent = k + 1;
-      n.setAttribute("aria-label", "Clave " + (k + 1) + ": " + p.claves[k].titulo);
-      n.style.top = top + "px"; n.style.left = left + "px";
+      n.setAttribute("aria-label", "Clave " + (k + 1) + ": " + claves()[k].titulo);
+      n.style.top = top + "px"; n.style.left = left + "px"; if (fijo) n.style.position = "fixed";
       n.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); elegir(k, false); });
       capa.appendChild(n);
     });
@@ -701,17 +726,28 @@ function montarClaves(p){
     d.getElementById("pf-claves-css")?.remove(); d.getElementById("pf-capa")?.remove();
     d.querySelectorAll(".pf-on,.pf-flash").forEach(el => el.classList.remove("pf-on", "pf-flash"));
   }
+  /* Lo que abre una clave (el chat) se vuelve a cerrar al cambiar de clave o al apagar la «i» */
+  let abierto = null;
+  function cerrarAbierto(d){
+    const a = abierto && d && d.querySelector(abierto); abierto = null;
+    if (a && a.getAttribute("aria-expanded") === "true") { a.click(); setTimeout(() => activo && pintar(), 80); }
+  }
   function elegir(k, mover){
     panel.querySelectorAll("[data-clave]").forEach(b => b.classList.toggle("cur", +b.dataset.clave === k));
     const btnLista = panel.querySelector(`[data-clave="${k}"]`);
     if (!mover && btnLista) panel.scrollTo({ top: btnLista.offsetTop - 70, behavior: QUIETO ? "auto" : "smooth" });
     const d = docDe(); if (!d) return;
-    const els = (objetivos(d)[k] || []).filter(e => e.getBoundingClientRect().width > 0); if (!els.length) return;
+    const c = claves()[k] || {};
+    /* Claves con "abrir": se pulsa ese botón de la página (por ejemplo, para abrir el chatbot) */
+    if (abierto && abierto !== c.abrir) cerrarAbierto(d);
+    if (c.abrir) { const a = d.querySelector(c.abrir); if (a && a.getAttribute("aria-expanded") !== "true") { a.click(); abierto = c.abrir; setTimeout(() => activo && pintar(), 80); } }
+    const els = (objetivos(d)[k] || []).filter(visible); if (!els.length) return;
     /* Solo se mueve la página de dentro, no el portfolio. En móvil el panel tapa la mitad de abajo. */
-    if (mover) {
-      const w = d.defaultView, r = els[0].getBoundingClientRect();
+    const w = d.defaultView, aMover = els.find(e => w.getComputedStyle(e).position !== "fixed");
+    if (mover && aMover) {
+      const r = aMover.getBoundingClientRect();
       const alto = matchMedia("(max-width:720px)").matches ? w.innerHeight * .42 : w.innerHeight;
-      w.scrollTo({ top: Math.max(0, r.top + w.scrollY - Math.max(60, (alto - r.height) / 2)), behavior: QUIETO ? "auto" : "smooth" });
+      w.scrollTo({ top: Math.max(0, r.top + w.scrollY - Math.max(96, (alto - r.height) / 2)), behavior: QUIETO ? "auto" : "smooth" });
     }
     els.forEach(el => { el.classList.add("pf-flash"); setTimeout(() => el.classList.remove("pf-flash"), 1200); });
   }
@@ -719,16 +755,16 @@ function montarClaves(p){
     activo = on;
     boton.setAttribute("aria-pressed", on);
     boton.setAttribute("aria-label", on ? "Ocultar las claves de este trabajo" : "Ver las claves de este trabajo");
-    panel.classList.toggle("on", on); panel.parentElement.classList.toggle("con-claves", on);
+    panel.classList.toggle("on", on); live.classList.toggle("con-claves", on);
     on ? panel.removeAttribute("inert") : panel.setAttribute("inert", "");
-    on ? pintar() : quitar(docDe());
+    on ? pintar() : (cerrarAbierto(docDe()), quitar(docDe()));
     /* La página de dentro se estrecha para dejar sitio al panel: se recolocan los números al terminar */
     if (on) setTimeout(() => activo && pintar(), 600);
   }
   boton.addEventListener("click", () => cambiar(!activo));
   panel.addEventListener("click", e => { const b = e.target.closest("[data-clave]"); if (b) elegir(+b.dataset.clave, true); });
-  /* Si la página de dentro cambia de tamaño o se recarga, los números se recolocan */
-  marco.addEventListener("load", () => activo && pintar());
+  /* Si la página de dentro se recarga o cambia de pestaña, los números se recolocan (las de contenido dinámico tardan un poco más) */
+  marco.addEventListener("load", () => { if (!activo) return; pintar(); setTimeout(() => activo && pintar(), 700); });
   repintarClaves = () => activo && boton.isConnected && pintar();
 }
 let repintarClaves = null, tClaves;

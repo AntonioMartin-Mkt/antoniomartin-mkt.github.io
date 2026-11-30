@@ -78,38 +78,76 @@ const PERFIL = {
 
 const PROYECTOS = [
   {
-    titulo: "Landing de la tarjeta de residente de BonaCine",
-    corto: "Tarjeta BonaCine",
-    categoria: "Web",
-    contexto: "Clase",
-    fecha: "2026-11",
-    destacado: false,
-    colores: ["#E11B3D", "#52EE7E", "#111113"],
-    resumen: "Landing page de captación para los vecinos de Bonares: una tarjeta de residente con 2 € de descuento en cada entrada. Programada desde cero. Concepto académico.",
-    reto: "Conseguir que los vecinos de un pueblo pidan la tarjeta del cine, con una página de un solo objetivo y un formulario que cumpla el RGPD.",
-    solucion: "Planteé la oferta y el formulario en el primer vistazo: nombre y apellidos, correo y dos opt-in separados para los términos y la privacidad. Una tarjeta en 3D que se puede girar muestra el nombre mientras se escribe, para que la persona la sienta suya. Debajo, un carrusel de carteles aporta emoción y una sección de reseñas abre la participación, con cada texto de ejemplo marcado como tal.",
-    resultado: "Landing lista para entregar, adaptada a móvil y con envío a Google Sheets preparado con Apps Script. Al ser un concepto de clase aún no tiene datos; los KPI previstos son la tasa de conversión del formulario y las tarjetas recogidas en taquilla.",
-    herramientas: ["HTML", "CSS", "JavaScript", "Google Apps Script", "Google Sheets"],
-    imagen: "trabajos/bonacine/portada-tarjeta.jpg",
-    vista: "web",
-    enlace: "trabajos/bonacine/tarjeta.html"
-  },
-  {
-    titulo: "Web de BonaCine, el cine de Bonares",
+    titulo: "BonaCine: web del cine de Bonares y landing de su tarjeta de residente",
     corto: "BonaCine",
     categoria: "Web",
     contexto: "Clase",
     fecha: "2026-11",
     destacado: false,
     colores: ["#E11B3D", "#52EE7E", "#111113"],
-    resumen: "Web para un cine de pueblo ficticio: cartelera, ocupación de las salas en tiempo de consulta, ubicación y preguntas frecuentes, con un CTA hacia la tarjeta de residente. Programada desde cero. Concepto académico.",
-    reto: "Dar a un cine pequeño de Bonares (Huelva) una página que anuncie sus estrenos y convierta visitas en contactos a los que avisar, compitiendo con ir al cine en la ciudad.",
-    solucion: "Planteé la portada en torno a «El Peliculón»: la película principal en horizontal sobre negro metálico, seguida de un carrusel vertical de carteles y un CTA en 3D hacia la tarjeta de residente. Un calendario muestra lo llena que va cada sala con un mapa de butacas en verde, amarillo y rojo. El chatbot del cine, integrado en la web y la landing, responde por palabras clave con textos ya definidos y sin IA; sus intenciones también alimentan las preguntas frecuentes. Además, el pie reúne newsletter, redes y los textos legales: aviso legal, privacidad, cookies y términos. La cartelera y las salas se actualizan desde un solo archivo.",
-    resultado: "Web completa y adaptada a móvil, conectada con su landing de captación. Al ser un concepto de clase aún no tiene datos; los KPI previstos son los clics en el CTA y las consultas del calendario.",
-    herramientas: ["HTML", "CSS", "JavaScript", "Google Apps Script", "Google Sheets"],
+    resumen: "Web completa para un cine de pueblo ficticio, con chatbot propio, y una landing de captación para su tarjeta de residente. Las dos programadas desde cero. Concepto académico.",
+    reto: "Dar a un cine pequeño de Bonares (Huelva) una web que anuncie sus estrenos y resuelva dudas, y convertir a los vecinos en clientes habituales con una tarjeta de 2 € de descuento, compitiendo con ir al cine a la ciudad.",
+    solucion: "En la web, la película de la semana ocupa la portada en horizontal, seguida de un carrusel vertical de carteles, un calendario con la ocupación de cada sala, mapa, preguntas frecuentes y un chatbot programado por palabras clave, sin IA. La landing tiene un solo objetivo: pedir la tarjeta. Una tarjeta en 3D que se gira muestra el nombre mientras se escribe, el formulario separa términos y privacidad, y las reseñas abren la participación.",
+    resultado: "Web y landing completas, adaptadas a móvil y conectadas entre sí, con el registro preparado para Google Sheets con Apps Script. Al ser un concepto de clase aún no tienen datos; los KPI previstos son la conversión del formulario, los clics en «Quiero mi tarjeta» y las consultas al chatbot.",
+    herramientas: ["HTML", "CSS", "JavaScript", "Chatbot por palabras clave", "Google Apps Script", "Google Sheets"],
     imagen: "trabajos/bonacine/portada.jpg",
     vista: "web",
-    enlace: "trabajos/bonacine/"
+    enlace: "trabajos/bonacine/",
+    // PÁGINAS: pestañas dentro de la ventana del trabajo, cada una con sus claves (la «i» amarilla).
+    paginas: [
+      {
+        nombre: "Web",
+        enlace: "trabajos/bonacine/",
+        claves: [
+          { tipo: "Chatbot", titulo: "Un chatbot propio y totalmente funcional", donde: "#cb-abrir, #cb-marco", abrir: "#cb-abrir",
+            texto: "La pieza más importante del proyecto. El botón 💬 abre un asistente que saluda y ofrece 9 respuestas rápidas: ubicación, horarios, cartelera, entradas y descuentos, palomitas, alquiler de sala, normas y comida. También entiende lo que escribas con tus palabras. Pruébalo ahora: escribe «dónde está el cine» o «cuánto cuesta la entrada»." },
+          { tipo: "Chatbot", titulo: "Cómo piensa el chatbot", donde: "#cb-marco",
+            texto: "Lo programé desde cero en JavaScript. Quita mayúsculas y tildes, busca palabras clave en 10 intenciones y responde con la que más coincide. Si no entiende, pide que se lo repitan y vuelve a ofrecer los botones. Sin IA ni servidor: responde al instante, no cuesta nada y nunca se inventa una respuesta. Es el mismo en la web y en la landing, y sus intenciones también alimentan las preguntas frecuentes." },
+          { tipo: "Portada", titulo: "«El Peliculón»: el cartel de la semana en horizontal", donde: ".portada",
+            texto: "Al entrar, la película principal (ahora Interstellar) ocupa la pantalla en horizontal sobre negro, como la fachada de un cine. Se cambia cada semana sustituyendo una sola imagen." },
+          { tipo: "Carrusel", titulo: "Carrusel vertical de carteles", donde: ".carteles",
+            texto: "Tres columnas de carteles de títulos conocidos que suben sin parar. Transmiten una cartelera llena y dan movimiento sin pedir ningún clic. Se rellena desde un solo archivo." },
+          { tipo: "CTA", titulo: "La tarjeta de residente, siempre a mano", donde: ".franja, .cabecera .boton",
+            texto: "«¿Eres bonariego? Aquí tienes una tarjeta descuento de residente. Porque somos buena gente.» Un copy cercano, de pueblo, y un botón en 3D en primera persona, «Quiero mi tarjeta», que se repite en la cabecera y en una barra fija en el móvil." },
+          { tipo: "Función", titulo: "«Cómo van las salas»", donde: "#sesiones",
+            texto: "Eliges día y sesión y ves el mapa de butacas en verde, amarillo y rojo. Responde a la duda de si habrá sitio y crea urgencia cuando la sala se llena. La ocupación está simulada y así lo indica la página." },
+          { tipo: "Función", titulo: "Dónde está el cine", donde: "#donde",
+            texto: "«Tu cine está aquí al lado. Sin coche, sin aparcar y sin ir hasta Huelva.» El copy ataca a la competencia real, que es ir al cine de la ciudad. Debajo, la dirección, el mapa integrado y el botón «Cómo llegar»." },
+          { tipo: "Función", titulo: "Preguntas frecuentes", donde: "#preguntas",
+            texto: "Desplegables agrupados por tema para resolver dudas sin llamar. Salen del mismo archivo que el chatbot: se actualiza una vez y cambian los dos." },
+          { tipo: "Newsletter", titulo: "Newsletter en el pie", donde: ".pie-news",
+            texto: "Un solo campo y una casilla de consentimiento obligatoria, sin marcar, con su enlace a la privacidad. Si falta algo, el formulario explica qué corregir." },
+          { tipo: "Legal", titulo: "Un pie de página completo", donde: ".pie",
+            texto: "Aviso legal, privacidad, cookies, términos, condiciones de la tarjeta, quejas y reclamaciones y baja, además de los datos de contacto y las redes. Avisa de que es un cine ficticio y de que los carteles pertenecen a sus titulares." }
+        ]
+      },
+      {
+        nombre: "Landing",
+        enlace: "trabajos/bonacine/tarjeta.html",
+        claves: [
+          { tipo: "Estrategia", titulo: "Por qué una landing aparte", donde: ".cabecera",
+            texto: "El objetivo es convertir a los vecinos en clientes habituales y conseguir su correo para avisarles de los estrenos. Por eso la landing tiene una sola meta, pedir la tarjeta, y su cabecera no tiene menú: no hay salidas que distraigan." },
+          { tipo: "Copy", titulo: "El beneficio, en una frase", donde: ".oferta-texto h1, .oferta-sub",
+            texto: "«Si vives en Bonares, ahorras 2 € en cada entrada. Todo el año y gratis.» Dice a quién va, cuánto se ahorra, cuánto dura y cuánto cuesta. No hace falta leer más para decidir." },
+          { tipo: "Llamada a la acción", titulo: "Una tarjeta en 3D que ya es tuya", donde: "#escena3d",
+            texto: "La tarjeta se gira arrastrándola y muestra en grande el -2 €. Mientras escribes, tu nombre y tu correo aparecen en ella: la persona la siente suya antes de pedirla, y eso empuja a terminar el formulario." },
+          { tipo: "CTA", titulo: "Formulario corto y botón en primera persona", donde: "#form-tarjeta",
+            texto: "Solo nombre y correo. El botón en 3D dice «Quiero mi tarjeta», en boca del cliente. Al enviarlo se recibe un código para enseñar en taquilla, que conecta lo digital con la visita al cine." },
+          { tipo: "Opt-in", titulo: "Consentimientos separados", donde: "#form-tarjeta .casilla",
+            texto: "Términos de la tarjeta y política de privacidad van en casillas distintas, obligatorias y sin marcar, cada una con su enlace, como pide el RGPD." },
+          { tipo: "Emoción", titulo: "La cartelera en movimiento", donde: ".carteles",
+            texto: "El carrusel de carteles recuerda lo que se pierde quien no tiene la tarjeta y mantiene la energía entre el formulario y las reseñas." },
+          { tipo: "Reseñas", titulo: "Reseñas para leer y para escribir", donde: "#resenas",
+            texto: "Opiniones con estrellas como prueba social y un formulario para dejar la tuya: película, nota y comentario, con permiso expreso para publicarla con tu nombre. Las reseñas de ejemplo están marcadas como tales." },
+          { tipo: "Newsletter", titulo: "Una segunda conversión", donde: ".pie-news",
+            texto: "Quien no vive en Bonares no puede pedir la tarjeta, pero puede suscribirse a la cartelera. Así ninguna visita se va sin una opción." },
+          { tipo: "Chatbot", titulo: "El chatbot también aquí", donde: "#cb-abrir, #cb-marco", abrir: "#cb-abrir",
+            texto: "Las dudas sobre la tarjeta se resuelven sin salir de la landing, con el mismo asistente de la web." },
+          { tipo: "Automatización", titulo: "Lo que pasa al pedir la tarjeta",
+            texto: "El formulario está preparado para guardar cada solicitud en Google Sheets con Apps Script y devolver un código único. Mientras no se conecte, funciona en modo demostración con un código de ejemplo." }
+        ]
+      }
+    ]
   },
   {
     titulo: "«Shake Week»: campaña de gamificación con 5 minijuegos para Miflshakes",

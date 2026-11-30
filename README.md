@@ -57,6 +57,7 @@ _info/              → textos, datos del CV, cifras, notas y pendientes
 - `corto`: nombre corto que sale en la barra de proyectos y en la portada.
 - `objeto` (opcional): un PNG sin fondo del trabajo; flota en 3D en la portada. `extras`: hasta 4 PNG más que flotan desenfocados detrás.
 - `claves` (opcional): lo que aparece al pulsar la **«i» amarilla** de la ventana del trabajo. Cada clave lleva `tipo` (Copy, CTA, Opt-in, Legal…), `titulo`, `texto` y `donde` (el selector CSS de la parte de la página que se resalta; sin `donde`, solo sale en la lista). Funciona con los trabajos que se ven como `"web"` o `"email"`.
+- `paginas` (opcional): si un trabajo tiene varias páginas (p. ej. web + landing), salen como **pestañas** en la barra de su ventana. Cada página lleva `nombre`, `enlace` y sus propias `claves`. Una clave con `abrir: "#selector"` pulsa ese botón de la página al elegirla (así se abre el chatbot de BonaCine).
 - `vista`: cómo se ve el trabajo dentro de su ventana, con scroll, sin salir del portfolio: `"web"`, `"email"` (ventana estrecha) o `"documento"` (PDF). Si no lo pones, se deduce del `enlace`.
 
 ## Trabajos de Canva
