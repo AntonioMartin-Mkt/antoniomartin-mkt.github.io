@@ -6,8 +6,6 @@
 
 ## Textos de ejemplo por sustituir (en `proyectos.js`)
 - [ ] Cifras de la portada: «+XX%» de alcance y «XX» proyectos.
-- [ ] Resultado del proyecto del medio de noticias (dato real de alcance).
-- [ ] Proyecto «Newsletter de bienvenida con Acumbamail»: todo el bloque es de ejemplo.
 
 ## Perfiles sin enlace (sus burbujas no se ven)
 - [ ] LinkedIn

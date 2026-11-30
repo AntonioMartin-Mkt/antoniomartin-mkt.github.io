@@ -169,22 +169,6 @@ const PROYECTOS = [
     enlace: "trabajos/miflshakes/"
   },
   {
-    titulo: "Gestión de marketing digital de un medio de noticias",
-    corto: "Medio de noticias",
-    categoria: "Redes sociales",
-    contexto: "Prácticas",
-    fecha: "2026-10",
-    destacado: true,
-    colores: [],
-    resumen: "Planificación y publicación de contenido para un periódico digital.",
-    reto: "Aumentar el alcance de las noticias en redes y llevar tráfico a la web.",
-    solucion: "Calendario editorial, piezas en Canva adaptadas a cada red y seguimiento semanal de métricas.",
-    resultado: "EJEMPLO → sustituye por un dato real: +XX% alcance en X semanas.",
-    herramientas: ["Canva", "Meta Business Suite", "Google Analytics"],
-    imagen: "",
-    enlace: ""
-  },
-  {
     titulo: "Newsletter de Halloween para El Corte Inglés",
     corto: "Halloween El Corte Inglés",
     categoria: "Email marketing",
@@ -224,22 +208,6 @@ const PROYECTOS = [
       { tipo: "Técnica", titulo: "Hecho para que funcione en cualquier bandeja",
         texto: "Programado a mano en HTML para email: tablas, estilos en línea, botones especiales para Outlook y diseño oscuro preparado para que Gmail no lo invierta. Se adapta al móvil, las imágenes llevan texto alternativo y el pie incluye datos de la empresa, privacidad y baja. Montado y enviado desde MailerLite." }
     ]
-  },
-  {
-    titulo: "Newsletter de bienvenida con Acumbamail",
-    corto: "Bienvenida Acumbamail",
-    categoria: "Email marketing",
-    contexto: "Clase",
-    fecha: "2026-10",
-    destacado: false,
-    colores: [],
-    resumen: "EJEMPLO: secuencia de bienvenida para nuevos suscriptores.",
-    reto: "Qué problema o encargo había.",
-    solucion: "Qué hiciste tú, con decisiones concretas.",
-    resultado: "Qué se consiguió o qué aprendiste (aperturas, clics, nota...).",
-    herramientas: ["Acumbamail", "Canva"],
-    imagen: "",
-    enlace: ""
   },
   {
     titulo: "Landing de captación «Family Club» con altas automáticas",
