@@ -212,6 +212,28 @@ const PROYECTOS = [
     resultado: "Un embudo de captación completo, de la visita al email de bienvenida, sin herramientas de pago. Aprendí a separar los consentimientos y a automatizar el seguimiento de leads.",
     herramientas: ["HTML", "CSS", "JavaScript", "Google Apps Script", "Google Sheets"],
     imagen: "trabajos/hemkansla/portada.jpg",
-    enlace: "trabajos/hemkansla/"
+    enlace: "trabajos/hemkansla/",
+    // CLAVES: lo que sale al pulsar la «i» amarilla de la ventana.
+    // "donde" señala la parte de la página que se resalta (selector CSS). Sin "donde", solo sale en la lista.
+    claves: [
+      { tipo: "Copy", titulo: "Una promesa en una línea", donde: ".hero h1",
+        texto: "El titular vende pertenencia, no descuentos: «Tu hogar merece pertenecer al Family Club». Debajo, «Unirte es gratis» quita la duda del precio antes de que aparezca." },
+      { tipo: "CTA", titulo: "Formulario arriba del todo", donde: ".hero-form",
+        texto: "Se puede pedir el alta sin hacer scroll. «Únete en 10 segundos» reduce la sensación de esfuerzo y solo pide dos campos: nombre y correo." },
+      { tipo: "Opt-in", titulo: "Tres consentimientos separados", donde: ".hero-form .check",
+        texto: "Unirse al club, recibir ofertas y confirmar la edad (mayor de 14 años) son casillas distintas y ninguna viene marcada. Cada una enlaza a su texto legal. Así lo exige el RGPD: un consentimiento por finalidad." },
+      { tipo: "CTA", titulo: "Botón que habla en primera persona", donde: ".hero .btn",
+        texto: "«Unirme gratis» repite el beneficio en el botón y destaca en amarillo sobre el azul de la marca." },
+      { tipo: "Beneficios", titulo: "Ventajas que se descubren sin salir", donde: ".benef .cards",
+        texto: "Precios de socio, ventajas en tienda e ideas para el hogar. Cada tarjeta se amplía con el «+» en una ventana emergente, así la persona se informa sin perder la página." },
+      { tipo: "Reseñas", titulo: "Prueba social, con honestidad", donde: ".reviews .carousel",
+        texto: "Un carrusel de opiniones de socios refuerza la decisión justo antes del segundo formulario. Están marcadas como reseñas de ejemplo porque la marca es ficticia." },
+      { tipo: "CTA", titulo: "Segunda oportunidad para convertir", donde: "#unirse .box",
+        texto: "Quien llega al final encuentra otra vez el formulario con «Hazte socio del Family Club hoy» y la información básica de protección de datos: responsable, finalidad, legitimación y derechos." },
+      { tipo: "Legal", titulo: "Pie de página completo", donde: "footer",
+        texto: "Política de privacidad, cookies, términos y condiciones, garantía legal, contacto, derechos RGPD y baja de los correos, cada uno con su texto. La baja aparece dos veces para que darse de baja sea tan fácil como apuntarse." },
+      { tipo: "Automatización", titulo: "Lo que pasa al pulsar el botón",
+        texto: "Con Google Apps Script cada alta se guarda en Google Sheets y recibe un email de bienvenida distinto según las casillas que haya marcado." }
+    ]
   }
 ];

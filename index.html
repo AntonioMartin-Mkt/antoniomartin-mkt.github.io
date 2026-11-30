@@ -190,6 +190,29 @@ footer{padding:28px clamp(16px,2.4vw,32px) 80px;display:flex;justify-content:spa
 .live .pages{flex:1;overflow-y:auto;overscroll-behavior:contain;background:#e9e8e4;padding:clamp(10px,2vw,24px);display:flex;flex-direction:column;gap:clamp(10px,2vw,20px);align-items:center}
 .live .pages canvas{width:100%;max-width:1100px;height:auto;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.12);background:#fff}
 .live .wait{margin:auto;font-size:13px;color:#6d6d6a}
+/* Botón «i» amarillo: claves del trabajo resaltadas dentro de la ventana */
+.live{position:relative}
+.live .bar .info{flex:none;width:24px;height:24px;border-radius:6px;background:#FFD60A;color:#141414;font:700 14px/24px Georgia,"Times New Roman",serif;text-align:center;box-shadow:0 0 0 1px rgba(0,0,0,.08);transition:transform .25s var(--spring),box-shadow .2s;animation:avisa 1.6s var(--ease) .9s 2}
+.live .bar .info:hover{transform:scale(1.08)}
+.live .bar .info[aria-pressed="true"]{background:#141414;color:#FFD60A}
+@keyframes avisa{0%{box-shadow:0 0 0 0 rgba(255,214,10,.75)}100%{box-shadow:0 0 0 12px rgba(255,214,10,0)}}
+.claves{position:absolute;top:38px;right:0;bottom:0;width:min(340px,86%);background:rgba(252,252,251,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-left:1px solid rgba(0,0,0,.08);overflow-y:auto;overscroll-behavior:contain;padding:18px 16px 24px;transform:translateX(102%);transition:transform .55s var(--ease);z-index:2}
+.claves.on{transform:none}
+.live iframe{transition:width .55s var(--ease)}
+.live.con-claves iframe{width:calc(100% - min(340px,86%))}
+.claves h3{font-size:15px;font-weight:500;letter-spacing:-.02em}
+.claves .sub{font-size:12px;color:#6d6d6a;margin-top:4px}
+.claves ol{list-style:none;margin-top:14px;display:grid;gap:8px}
+.claves li button{display:grid;grid-template-columns:24px 1fr;gap:4px 10px;width:100%;text-align:left;padding:11px 12px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06);transition:box-shadow .2s,transform .25s var(--spring)}
+.claves li button:hover,.claves li button.cur{box-shadow:0 0 0 2px #FFD60A;transform:translateX(-2px)}
+.claves .n{grid-row:span 3;width:24px;height:24px;border-radius:7px;background:#FFD60A;font-size:12px;font-weight:600;display:grid;place-items:center}
+.claves .t{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#8b8b88}
+.claves b{font-weight:500;font-size:14px;line-height:1.3}
+.claves p{font-size:13px;line-height:1.5;color:#3d3d3a}
+@media (max-width:720px){
+  .live.con-claves iframe{width:100%}
+  .claves{top:auto;left:0;width:auto;height:58%;border-left:0;border-top:1px solid rgba(0,0,0,.08);border-radius:18px 18px 0 0;transform:translateY(102%)}
+}
 .case .hint{text-align:center;font-size:13px;opacity:.65;margin-top:14px}
 .case .txt{max-width:560px;margin:clamp(60px,8vw,96px) auto 0}
 .case h2{font-weight:400;font-size:clamp(26px,3.2vw,38px);line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
@@ -564,11 +587,17 @@ function vistaDe(p){
 }
 function ventanaViva(p){
   const v = vistaDe(p), nombre = esc(p.enlace.split("/").filter(Boolean).pop());
-  const barra = `<div class="bar"><i></i><i></i><i></i><span>${nombre}</span><a href="${esc(p.enlace)}" target="_blank" rel="noopener" aria-label="Abrir en una pestaña nueva">↗</a></div>`;
+  const hayClaves = (p.claves || []).length && v === "web";
+  const info = hayClaves ? `<button class="info" id="c-info" type="button" aria-pressed="false" aria-controls="c-claves" aria-label="Ver las claves de este trabajo" title="Claves del trabajo">i</button>` : "";
+  const barra = `<div class="bar"><i></i><i></i><i></i><span>${nombre}</span>${info}<a href="${esc(p.enlace)}" target="_blank" rel="noopener" aria-label="Abrir en una pestaña nueva">↗</a></div>`;
+  const panel = hayClaves ? `<aside class="claves" id="c-claves" aria-label="Claves del trabajo" inert>
+      <h3>Claves del trabajo</h3><p class="sub">Pulsa una clave para verla resaltada en la página.</p>
+      <ol>${p.claves.map((c,k)=>`<li><button type="button" data-clave="${k}"><span class="n">${k+1}</span><span class="t">${esc(c.tipo||"")}</span><b>${esc(c.titulo)}</b><p>${esc(c.texto)}</p></button></li>`).join("")}</ol>
+    </aside>` : "";
   const dentro = v === "documento"
     ? `<div class="pages" id="c-pages" tabindex="0" aria-label="Páginas del documento"><p class="wait">Cargando el documento…</p></div>`
     : `<iframe src="${esc(p.enlace)}" title="${esc(p.titulo)}" loading="lazy"></iframe>`;
-  return `<div class="live ${v === "email" ? "email" : ""}">${barra}${dentro}</div><p class="hint">${v === "documento" ? "Desliza dentro de la ventana para pasar las páginas" : "Desliza dentro de la ventana para ver el trabajo completo"}</p>`;
+  return `<div class="live ${v === "email" ? "email" : ""}">${barra}${dentro}${panel}</div><p class="hint">${v === "documento" ? "Desliza dentro de la ventana para pasar las páginas" : "Desliza dentro de la ventana para ver el trabajo completo"}</p>`;
 }
 /* PDF página a página dentro de la ventana (pdf.js se carga solo cuando hace falta) */
 const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
@@ -621,6 +650,7 @@ function pintarCaso(i){
   marcar(p._id);
   /* La ventana principal también se inclina con el ratón */
   const doc = $("c-pages"); if (doc) verPDF(doc, p.enlace);
+  montarClaves(p);
   const hw = $("c-hero");
   if (hw && !TACTIL && !QUIETO) {
     hw.addEventListener("pointermove", e=>{ const r = hw.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; hw.style.transform = `perspective(1400px) rotateY(${x*6}deg) rotateX(${-y*5}deg)`; });
@@ -628,6 +658,74 @@ function pintarCaso(i){
   }
   if (MOTOR) gsap.from("#case-in .txt > *", { y: 30, opacity: 0, filter: "blur(10px)", duration: 1, ease: "expo.out", stagger: .06, delay: .35 });
 }
+/* ---------- Claves del trabajo: la «i» amarilla resalta lo importante dentro de la página ---------- */
+const AMARILLO = "#FFD60A";
+function montarClaves(p){
+  const boton = $("c-info"), panel = $("c-claves");
+  if (!boton || !panel) return;
+  const marco = panel.parentElement.querySelector("iframe");
+  let activo = false;
+  /* Documento de dentro (mismo dominio). Si no se puede leer, la lista funciona igual sin resaltar. */
+  const docDe = () => { try { return marco.contentDocument; } catch (e) { return null; } };
+  const objetivos = d => p.claves.map(c => c.donde ? [...d.querySelectorAll(c.donde)] : []);
+  function pintar(){
+    const d = docDe(); if (!d || !d.body) return;
+    quitar(d);
+    const st = d.createElement("style"); st.id = "pf-claves-css";
+    st.textContent = `.pf-on{outline:3px solid ${AMARILLO}!important;outline-offset:5px;border-radius:6px;transition:outline-color .3s,box-shadow .3s}
+      .pf-flash{box-shadow:0 0 0 12px rgba(255,214,10,.35)!important}
+      .pf-n{position:absolute;z-index:99;width:28px;height:28px;border-radius:8px;background:${AMARILLO};color:#141414;font:600 13px/28px system-ui,sans-serif;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;border:0;padding:0}`;
+    d.head.appendChild(st);
+    const capa = d.createElement("div"); capa.id = "pf-capa"; d.body.appendChild(capa);
+    const sx = d.defaultView.scrollX, sy = d.defaultView.scrollY;
+    objetivos(d).forEach((els, k) => {
+      els.forEach(el => el.classList.add("pf-on"));
+      const el = els[0]; if (!el) return;
+      const r = el.getBoundingClientRect();
+      const n = d.createElement("button"); n.className = "pf-n"; n.type = "button"; n.textContent = k + 1;
+      n.setAttribute("aria-label", "Clave " + (k + 1) + ": " + p.claves[k].titulo);
+      n.style.top = Math.max(4, r.top + sy - 14) + "px"; n.style.left = Math.max(4, r.left + sx - 14) + "px";
+      n.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); elegir(k, false); });
+      capa.appendChild(n);
+    });
+  }
+  function quitar(d){
+    if (!d) return;
+    d.getElementById("pf-claves-css")?.remove(); d.getElementById("pf-capa")?.remove();
+    d.querySelectorAll(".pf-on,.pf-flash").forEach(el => el.classList.remove("pf-on", "pf-flash"));
+  }
+  function elegir(k, mover){
+    panel.querySelectorAll("[data-clave]").forEach(b => b.classList.toggle("cur", +b.dataset.clave === k));
+    const btnLista = panel.querySelector(`[data-clave="${k}"]`);
+    if (!mover && btnLista) panel.scrollTo({ top: btnLista.offsetTop - 70, behavior: QUIETO ? "auto" : "smooth" });
+    const d = docDe(); if (!d) return;
+    const els = objetivos(d)[k] || []; if (!els.length) return;
+    /* Solo se mueve la página de dentro, no el portfolio. En móvil el panel tapa la mitad de abajo. */
+    if (mover) {
+      const w = d.defaultView, r = els[0].getBoundingClientRect();
+      const alto = matchMedia("(max-width:720px)").matches ? w.innerHeight * .42 : w.innerHeight;
+      w.scrollTo({ top: Math.max(0, r.top + w.scrollY - Math.max(60, (alto - r.height) / 2)), behavior: QUIETO ? "auto" : "smooth" });
+    }
+    els.forEach(el => { el.classList.add("pf-flash"); setTimeout(() => el.classList.remove("pf-flash"), 1200); });
+  }
+  function cambiar(on){
+    activo = on;
+    boton.setAttribute("aria-pressed", on);
+    boton.setAttribute("aria-label", on ? "Ocultar las claves de este trabajo" : "Ver las claves de este trabajo");
+    panel.classList.toggle("on", on); panel.parentElement.classList.toggle("con-claves", on);
+    on ? panel.removeAttribute("inert") : panel.setAttribute("inert", "");
+    on ? pintar() : quitar(docDe());
+    /* La página de dentro se estrecha para dejar sitio al panel: se recolocan los números al terminar */
+    if (on) setTimeout(() => activo && pintar(), 600);
+  }
+  boton.addEventListener("click", () => cambiar(!activo));
+  panel.addEventListener("click", e => { const b = e.target.closest("[data-clave]"); if (b) elegir(+b.dataset.clave, true); });
+  /* Si la página de dentro cambia de tamaño o se recarga, los números se recolocan */
+  marco.addEventListener("load", () => activo && pintar());
+  repintarClaves = () => activo && boton.isConnected && pintar();
+}
+let repintarClaves = null, tClaves;
+addEventListener("resize", () => { clearTimeout(tClaves); tClaves = setTimeout(() => repintarClaves && repintarClaves(), 200); });
 function abrirCaso(i, desde, cambiar){
   actual = i;
   if (cambiar && caseOpen) {
