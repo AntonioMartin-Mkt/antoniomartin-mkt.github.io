@@ -200,6 +200,8 @@ footer{padding:28px clamp(16px,2.4vw,32px) 80px;display:flex;justify-content:spa
 .claves.on{transform:none}
 .live iframe{transition:width .55s var(--ease)}
 .live.con-claves iframe{width:calc(100% - min(340px,86%))}
+.live.email{transition:max-width .55s var(--ease)}
+.live.email.con-claves{max-width:1060px}
 .claves h3{font-size:15px;font-weight:500;letter-spacing:-.02em}
 .claves .sub{font-size:12px;color:#6d6d6a;margin-top:4px}
 .claves ol{list-style:none;margin-top:14px;display:grid;gap:8px}
@@ -211,6 +213,7 @@ footer{padding:28px clamp(16px,2.4vw,32px) 80px;display:flex;justify-content:spa
 .claves p{font-size:13px;line-height:1.5;color:#3d3d3a}
 @media (max-width:720px){
   .live.con-claves iframe{width:100%}
+  .live.email.con-claves{max-width:720px}
   .claves{top:auto;left:0;width:auto;height:58%;border-left:0;border-top:1px solid rgba(0,0,0,.08);border-radius:18px 18px 0 0;transform:translateY(102%)}
 }
 .case .hint{text-align:center;font-size:13px;opacity:.65;margin-top:14px}
@@ -587,7 +590,7 @@ function vistaDe(p){
 }
 function ventanaViva(p){
   const v = vistaDe(p), nombre = esc(p.enlace.split("/").filter(Boolean).pop());
-  const hayClaves = (p.claves || []).length && v === "web";
+  const hayClaves = (p.claves || []).length && v !== "documento";
   const info = hayClaves ? `<button class="info" id="c-info" type="button" aria-pressed="false" aria-controls="c-claves" aria-label="Ver las claves de este trabajo" title="Claves del trabajo">i</button>` : "";
   const barra = `<div class="bar"><i></i><i></i><i></i><span>${nombre}</span>${info}<a href="${esc(p.enlace)}" target="_blank" rel="noopener" aria-label="Abrir en una pestaña nueva">↗</a></div>`;
   const panel = hayClaves ? `<aside class="claves" id="c-claves" aria-label="Claves del trabajo" inert>
@@ -677,14 +680,18 @@ function montarClaves(p){
       .pf-n{position:absolute;z-index:99;width:28px;height:28px;border-radius:8px;background:${AMARILLO};color:#141414;font:600 13px/28px system-ui,sans-serif;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;border:0;padding:0}`;
     d.head.appendChild(st);
     const capa = d.createElement("div"); capa.id = "pf-capa"; d.body.appendChild(capa);
-    const sx = d.defaultView.scrollX, sy = d.defaultView.scrollY;
+    const sx = d.defaultView.scrollX, sy = d.defaultView.scrollY, puestos = [];
     objetivos(d).forEach((els, k) => {
       els.forEach(el => el.classList.add("pf-on"));
-      const el = els[0]; if (!el) return;
+      /* El número va en la primera parte visible; si coincide con otro, se aparta a la derecha */
+      const el = els.find(e => e.getBoundingClientRect().width > 0); if (!el) return;
       const r = el.getBoundingClientRect();
+      let top = Math.max(4, r.top + sy - 14), left = Math.max(4, r.left + sx - 14);
+      while (puestos.some(q => Math.abs(q[0] - top) < 30 && Math.abs(q[1] - left) < 30)) left += 34;
+      puestos.push([top, left]);
       const n = d.createElement("button"); n.className = "pf-n"; n.type = "button"; n.textContent = k + 1;
       n.setAttribute("aria-label", "Clave " + (k + 1) + ": " + p.claves[k].titulo);
-      n.style.top = Math.max(4, r.top + sy - 14) + "px"; n.style.left = Math.max(4, r.left + sx - 14) + "px";
+      n.style.top = top + "px"; n.style.left = left + "px";
       n.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); elegir(k, false); });
       capa.appendChild(n);
     });
@@ -699,7 +706,7 @@ function montarClaves(p){
     const btnLista = panel.querySelector(`[data-clave="${k}"]`);
     if (!mover && btnLista) panel.scrollTo({ top: btnLista.offsetTop - 70, behavior: QUIETO ? "auto" : "smooth" });
     const d = docDe(); if (!d) return;
-    const els = objetivos(d)[k] || []; if (!els.length) return;
+    const els = (objetivos(d)[k] || []).filter(e => e.getBoundingClientRect().width > 0); if (!els.length) return;
     /* Solo se mueve la página de dentro, no el portfolio. En móvil el panel tapa la mitad de abajo. */
     if (mover) {
       const w = d.defaultView, r = els[0].getBoundingClientRect();

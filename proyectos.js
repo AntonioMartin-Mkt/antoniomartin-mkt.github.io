@@ -131,23 +131,6 @@ const PROYECTOS = [
     enlace: "trabajos/miflshakes/"
   },
   {
-    titulo: "Dossier de marca de Cruzcampo",
-    corto: "Dossier Cruzcampo",
-    categoria: "Estrategia",
-    contexto: "Clase",
-    fecha: "2026-10",
-    destacado: true,
-    colores: ["#C80F2E", "#F3E9D8", "#7A0C1E"],
-    resumen: "Investigación de la identidad, los medios y las campañas de Cruzcampo para el Día de la Empresa Andaluza, con el análisis de dos anuncios reales y una recomendación de medio.",
-    reto: "Descubrir cómo se comunica realmente Cruzcampo, en qué medios aparece y qué formas publicitarias usa, para analizar dos anuncios y recomendar a la marca qué medio priorizar.",
-    solucion: "Analizamos la marca y su plataforma «Con mucho acento», hicimos un mapa de medios con evidencias reales y comparamos el spot «Lola» (televisión) con las lonas «Tú tan de Berlín» (exterior y guerrilla) por eficacia, coste, alcance, interactividad, público y rapidez.",
-    resultado: "Recomendación: la televisión como eje de cada gran campaña, amplificada en vídeo online y redes, y apoyada con acciones de exterior y guerrilla en Andalucía. El spot «Lola» suma 614 millones de visualizaciones y el Gran Premio a la Eficacia 2021.",
-    herramientas: ["Investigación de medios", "PowerPoint"],
-    imagen: "trabajos/cruzcampo/portada.jpg",
-    vista: "documento",
-    enlace: "trabajos/cruzcampo/Dossier_Cruzcampo.pdf"
-  },
-  {
     titulo: "Gestión de marketing digital de un medio de noticias",
     corto: "Medio de noticias",
     categoria: "Redes sociales",
@@ -180,7 +163,29 @@ const PROYECTOS = [
     objeto: "trabajos/halloween/p3d-bote-bruja.png",
     extras: ["trabajos/halloween/p3d-tarro-calabaza-cristal.png", "trabajos/halloween/p3d-perfume.png", "trabajos/halloween/p3d-playmobil-fantasma.png", "trabajos/halloween/p3d-tarro-calabaza-ceramica.png"],
     vista: "email",
-    enlace: "trabajos/halloween/email.html"
+    enlace: "trabajos/halloween/email.html",
+    claves: [
+      { tipo: "GIF", titulo: "Una cabecera que se mueve", donde: 'img[src^="eci-hero"]',
+        texto: "Lo primero que se ve es un GIF: un castillo encantado bajo la luna, con la bandera de El Corte Inglés iluminada, una bruja y murciélagos. El movimiento retiene al lector en los primeros segundos, que son los que deciden si sigue bajando." },
+      { tipo: "Copy y CTA", titulo: "Mensaje claro y un solo botón arriba", donde: 'img[src^="t-hero"], .cta-main',
+        texto: "«Halloween ha llegado a El Corte Inglés» y una frase que dice qué hay y dónde: en tienda y en la web. Debajo, un único botón naranja, «Descubre la colección». El mismo botón cierra el correo para quien llega hasta el final." },
+      { tipo: "Producto", titulo: "Un producto protagonista que se agita", donde: "a.shake",
+        texto: "El bote de bruja abre la sección de novedades en grande, con etiqueta «Edición limitada» y botón «Hechízate». Al pasar el ratón, el bote se sacude como si tuviera algo dentro: invita a hacer clic." },
+      { tipo: "Producto", titulo: "Productos en 3D con su motivo para comprar", donde: ".card.bg-coal",
+        texto: "Seis productos recortados que flotan y se inclinan al pasar el ratón. Cada uno lleva una etiqueta (Novedad o el % de descuento), precio en naranja y el precio tachado cuando hay rebaja. El botón «Truco o trato» mantiene el tono de la campaña." },
+      { tipo: "Pegatinas", titulo: "Pegatinas con forma de disfraz", donde: "td:has(> .stk-col)",
+        texto: "En «Elige tu disfraz», cada disfraz es una pegatina troquelada (fantasma, zombi, catrina, vampiro, esqueleto…) dentro de un álbum de borde discontinuo. Se elige por la imagen, sin leer fichas, y cada pegatina lleva directa a su producto. Al pasar el ratón se «despega» un poco: despierta curiosidad y facilita el clic." },
+      { tipo: "Cupón interactivo", titulo: "¿Truco o trato?: el cupón se abre al tocarlo", donde: "td:has(> #trato)",
+        texto: "El código no se ve de entrada: hay que tocar «Toca para abrir tu cupón» y aparece FRAGANCIAS10 con una animación. Pedir esa pequeña acción convierte el descuento en un juego y hace que se recuerde. Está hecho solo con HTML y CSS (sin JavaScript, que los correos no permiten); en los gestores que no lo admiten, el código se muestra directamente." },
+      { tipo: "Urgencia", titulo: "Cuenta atrás hasta el 15 de octubre", donde: 'img[src^="contador"], img[src^="t-urgencia"]',
+        texto: "Un GIF con la cuenta atrás del cupón y un titular de fecha límite empujan a comprar ya. Debajo, envío gratis desde 50 € y recogida en 2 horas eliminan las últimas excusas." },
+      { tipo: "GIF", titulo: "GIFs con intención, no de adorno", donde: 'img[src*=".gif"]',
+        texto: "Cuatro GIFs con un papel cada uno: la cabecera atrapa la atención, los murciélagos separan secciones, la cuenta atrás crea urgencia y el cementerio despide el correo. En Apple Mail se suman murciélagos que cruzan la pantalla y una araña que baja por su hilo." },
+      { tipo: "Colores", titulo: "Una paleta de noche de Halloween",
+        texto: "Morado noche (#4B2382) de fondo, para crear la atmósfera de la fiesta. Naranja calabaza (#F08A3C) solo en botones, precios y descuentos: es el único color cálido, así que la mirada va directa a la acción. Crema (#F3EBDD) en lugar de blanco puro para leer cómodo sobre oscuro, y gris carbón (#211E27) en las tarjetas para que los productos destaquen." },
+      { tipo: "Técnica", titulo: "Hecho para que funcione en cualquier bandeja",
+        texto: "Programado a mano en HTML para email: tablas, estilos en línea, botones especiales para Outlook y diseño oscuro preparado para que Gmail no lo invierta. Se adapta al móvil, las imágenes llevan texto alternativo y el pie incluye datos de la empresa, privacidad y baja. Montado y enviado desde MailerLite." }
+    ]
   },
   {
     titulo: "Newsletter de bienvenida con Acumbamail",
