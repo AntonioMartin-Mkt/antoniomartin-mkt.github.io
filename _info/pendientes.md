@@ -19,11 +19,14 @@
 - [ ] BonaCine: sustituir las reseñas de ejemplo de la landing (tarjeta.js) por opiniones reales de personas reales.
 - [ ] BonaCine: pegar los enlaces de redes en `REDES` (peliculas.js) si se crean perfiles.
 
+## Catálogo
+- [ ] Cada trabajo nuevo necesita sus capturas en `trabajos/<nombre>/catalogo/` y la lista en `galeria`. Son las piezas que flotan en el árbol.
+
 ## Bloque «Lo que demuestra este trabajo» (Recursos Humanos)
 - [ ] Rellenar `papel` en el `rrhh` de cada trabajo («Individual» o «En grupo de X, me encargué de…»). Mientras esté vacío, no se muestra.
 
 ## Trabajos por añadir
-- [ ] Newsletter Black Friday «Hipermercados Bonares»: los archivos ya están en `trabajos/bonares/` (email.html, legal.html e imágenes), pero falta su ficha en `proyectos.js`.
+- [ ] Cartel del Día del Flamenco y su memoria de diseño: falta subir los archivos (imagen o PDF del cartel y la memoria).
 - [ ] Shake Week: el texto de «Lo que hice» aún habla de «plataformas, vuelo y carrera»; los juegos reales son La Fábrica Glitch, Lluvia de toppings, Laberinto glitch, La Batitorre y Duelo final.
 
 ## Repositorio

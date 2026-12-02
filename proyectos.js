@@ -70,6 +70,8 @@ const PERFIL = {
    OBJETO: un PNG recortado (sin fondo) del trabajo; sale flotando en 3D
            en la portada. Si no hay, se usa la imagen en una ventana.
    EXTRAS: hasta 4 PNG recortados más; flotan desenfocados al fondo.
+   GALERIA: capturas del trabajo (trabajos/<nombre>/catalogo/1.jpg, 2.jpg…).
+            Son las piezas que flotan en el árbol del Catálogo.
    FAMILIAS: en qué ramas del catálogo (el mapa mental) aparece el trabajo.
              Un trabajo puede estar en varias. Si no lo pones, se usa su categoría.
              Usa siempre el mismo nombre para la misma familia.
@@ -93,7 +95,8 @@ const PROYECTOS = [
     solucion: "En la web, la película de la semana ocupa la portada en horizontal, seguida de un carrusel vertical de carteles, un calendario con la ocupación de cada sala, mapa, preguntas frecuentes y un chatbot programado por palabras clave, sin IA. La landing tiene un solo objetivo: pedir la tarjeta. Una tarjeta en 3D que se gira muestra el nombre mientras se escribe, el formulario separa términos y privacidad, y las reseñas abren la participación.",
     resultado: "Web y landing completas, adaptadas a móvil y conectadas entre sí, con el registro preparado para Google Sheets con Apps Script. Al ser un concepto de clase aún no tienen datos; los KPI previstos son la conversión del formulario, los clics en «Quiero mi tarjeta» y las consultas al chatbot.",
     herramientas: ["HTML", "CSS", "JavaScript", "Chatbot por palabras clave", "Google Apps Script", "Google Sheets"],
-    familias: ["Web y landing pages", "Chatbots", "Captación y RGPD", "Automatización"],
+    familias: ["Web y landing pages", "Chatbots", "Fidelización", "Captación y RGPD", "Automatización"],
+    galeria: ["trabajos/bonacine/catalogo/1.jpg", "trabajos/bonacine/catalogo/2.jpg", "trabajos/bonacine/catalogo/3.jpg", "trabajos/bonacine/catalogo/4.jpg", "trabajos/bonacine/catalogo/5.jpg", "trabajos/bonacine/catalogo/6.jpg"],
     imagen: "trabajos/bonacine/portada.jpg",
     vista: "web",
     enlace: "trabajos/bonacine/",
@@ -184,7 +187,8 @@ const PROYECTOS = [
     solucion: "Diseñé una landing con tarjeta de sellos y cinco juegos programados en JavaScript (plataformas, atrapar toppings, vuelo, carrera y jefe final), con el vaso pixel art de la marca como héroe y su doble corrupto, el «Alter Ego», como villano. El primer día es un nivel arcade de corre y dispara con jefe final de tres fases, parry y tarjeta de puntuación. El registro separa el consentimiento obligatorio del comercial y, con Apps Script, guarda cada alta y cada victoria en Google Sheets y envía el código del 25% al completar la semana.",
     resultado: "Campaña jugable de principio a fin, con modo demo para probar los 5 días sin esperar. Al ser un concepto de clase aún no tiene datos; los KPI previstos son registros, tasa de opt-in comercial y porcentaje que completa la racha.",
     herramientas: ["HTML", "CSS", "JavaScript (canvas)", "Web Audio", "Google Apps Script", "Google Sheets"],
-    familias: ["Web y landing pages", "Gamificación", "Captación y RGPD", "Automatización"],
+    familias: ["Web y landing pages", "Gamificación", "Fidelización", "Captación y RGPD", "Automatización"],
+    galeria: ["trabajos/miflshakes/catalogo/1.jpg", "trabajos/miflshakes/catalogo/2.jpg", "trabajos/miflshakes/catalogo/3.jpg", "trabajos/miflshakes/catalogo/4.jpg", "trabajos/miflshakes/catalogo/5.jpg", "trabajos/miflshakes/catalogo/6.jpg"],
     imagen: "trabajos/miflshakes/portada.jpg",
     objeto: "trabajos/miflshakes/heroe.png",
     extras: ["trabajos/miflshakes/villano.png"],
@@ -238,6 +242,65 @@ const PROYECTOS = [
     }
   },
   {
+    titulo: "Newsletter de Black Friday para Hipermercados Bonares",
+    corto: "Black Friday Bonares",
+    categoria: "Email marketing",
+    contexto: "Clase",
+    fecha: "2026-10",
+    destacado: true,
+    colores: ["#96CCF8", "#E0193C", "#111111"],
+    resumen: "Newsletter de Black Friday para un hipermercado ficticio con marca propia, Hipermercados Bonares: un producto estrella, tres secciones de ofertas, un pack de ahorro, código online y tarjeta de fidelización. Programada en HTML para email. Concepto académico.",
+    reto: "Vender en un mismo correo tecnología, alimentación y electrodomésticos a familias, sin que parezca un catálogo desordenado, y llevar tanto a la tienda como a la web.",
+    solucion: "Creé la marca Hipermercados Bonares con su logo y ordené el correo en tres secciones con un color cada una: ocio en familia en morado, alimentación en verde y electrodomésticos en azul. Cada producto lleva su etiqueta de precio, su descuento y un CTA distinto en primera persona. Cerré con un pack de lavadora y lavavajillas, un código BLACK26 para la compra online y la tarjeta Club Bonares con código de barras para la tienda. El pie incluye la información legal completa y la baja.",
+    resultado: "Newsletter completa, adaptada al móvil, con 11 productos, un pack y dos incentivos: uno para comprar online y otro para volver a la tienda. Al ser un concepto de clase, aún no tiene datos de envío.",
+    herramientas: ["HTML para email", "CSS", "Diseño gráfico", "MailerLite", "GitHub Pages"],
+    familias: ["Email marketing", "Fidelización"],
+    galeria: ["trabajos/bonares/catalogo/1.jpg", "trabajos/bonares/catalogo/2.jpg", "trabajos/bonares/catalogo/3.jpg", "trabajos/bonares/catalogo/4.jpg", "trabajos/bonares/catalogo/5.jpg", "trabajos/bonares/catalogo/6.jpg"],
+    imagen: "trabajos/bonares/portada.jpg",
+    vista: "email",
+    enlace: "trabajos/bonares/email.html",
+    claves: [
+      { tipo: "Marca", titulo: "Una marca creada para el trabajo", donde: 'img[src*="logo-bonares"]',
+        texto: "Hipermercados Bonares tiene logo propio con globos, que conecta con la fiesta del Black Friday y con mi pueblo. El cielo pixelado del fondo le da un tono cercano y familiar." },
+      { tipo: "Cabecera", titulo: "Banner con fecha límite", donde: 'img[src*="banner-black-friday"]',
+        texto: "Iconos de las categorías alrededor de «Black Friday, hasta el 27 de noviembre». En un vistazo se sabe qué se vende y hasta cuándo." },
+      { tipo: "Copy y CTA", titulo: "Titular y un primer botón", donde: "h1.h1",
+        texto: "El titular presenta la campaña, debajo van las fechas de validez y un botón rojo, «Ver todas las ofertas», para quien ya quiere comprar." },
+      { tipo: "Producto estrella", titulo: "Una oferta que abre el correo", donde: 'img[src*="producto-estrella"]',
+        texto: "La Nintendo Switch 2 con Star Fox ocupa todo el ancho con su precio en grande. Es el gancho para que la familia siga bajando." },
+      { tipo: "Estructura", titulo: "Tres secciones con un color cada una", donde: 'td[bgcolor="#7A3EB8"], td[bgcolor="#1E8E36"], td[bgcolor="#1F4FC4"]',
+        texto: "Ocio en familia en morado, alimentación en verde y electrodomésticos en azul. Las etiquetas de color ordenan un correo largo y ayudan a saltar a lo que interesa." },
+      { tipo: "Precio", titulo: "Etiquetas de precio y motivo de compra", donde: 'img[src*="-v5"]',
+        texto: "Cada producto lleva el precio en una pegatina y debajo el motivo: el porcentaje de descuento, el 3x2 o la segunda unidad al 50 %. El precio tachado es el más bajo de los 30 días anteriores, como exige la ley." },
+      { tipo: "CTA", titulo: "Un botón distinto para cada producto", donde: ".btn",
+        texto: "«¡Lo reservo!», «No puedo perdérmelo», «¡A mi carrito!», «¡Es para mí!»: doce botones en primera persona y ninguno repetido seguido, para que no canse leerlos." },
+      { tipo: "Venta cruzada", titulo: "El Pack Cero Tareas", donde: 'img[src*="pack-electrodomesticos"]',
+        texto: "Lavadora y lavavajillas juntos por 300 €, con cuatro motivos con check: lo que se ahorra, una sola entrega y lo mejor de cada aparato. El copy vende tiempo libre con los peques, no electrodomésticos." },
+      { tipo: "Incentivos", titulo: "Un código para la web y una tarjeta para la tienda", donde: 'img[src*="black-friday-titulo"], table.box',
+        texto: "BLACK26 da un 10 % extra online, y la tarjeta Club Bonares con su código de barras suma puntos en caja. Un incentivo para cada canal, y el segundo fideliza para la próxima compra." },
+      { tipo: "Legal", titulo: "Pie completo y baja visible", donde: 'a[href="{$unsubscribe}"]',
+        texto: "Marcado como publicidad arriba y abajo, información básica de protección de datos, condiciones de las ofertas, enlaces a aviso legal, privacidad y cookies, y «Darse de baja» en rojo para que se vea." }
+    ],
+    rrhh: {
+      puestos: ["Email marketing", "CRM", "Retail / gran consumo", "E-commerce"],
+      tecnicas: [
+        { titulo: "HTML para email", texto: "Plantilla con tablas y estilos en línea, adaptada al móvil." },
+        { titulo: "Arquitectura de una newsletter larga", texto: "Tres secciones con código de color y un producto estrella al principio." },
+        { titulo: "Copy promocional", texto: "Doce CTA distintos en primera persona y un pack que vende tiempo, no producto." },
+        { titulo: "Omnicanalidad", texto: "Código para la compra online y tarjeta de fidelización para la tienda." },
+        { titulo: "Cumplimiento legal", texto: "Precio tachado de 30 días, LSSI, protección de datos y baja visible." },
+        { titulo: "Branding", texto: "Marca ficticia con logo y estilo propios." }
+      ],
+      transversales: [
+        { titulo: "Orden", texto: "Once productos de tres categorías en un correo fácil de recorrer." },
+        { titulo: "Pensar en el cliente", texto: "Mensajes para familias: ocio, comida y tiempo libre." },
+        { titulo: "Visión comercial", texto: "Venta cruzada con el pack y fidelización con la tarjeta." },
+        { titulo: "Atención al detalle", texto: "Precios, descuentos y condiciones coherentes en todo el correo." }
+      ],
+      aporta: "Puedo preparar una newsletter promocional de gran consumo, ordenada, legal y pensada para vender online y en tienda."
+    }
+  },
+  {
     titulo: "Newsletter de Halloween para El Corte Inglés",
     corto: "Halloween El Corte Inglés",
     categoria: "Email marketing",
@@ -251,6 +314,7 @@ const PROYECTOS = [
     resultado: "Campaña lista en MailerLite, adaptada al móvil y con 8 productos enlazados. Al ser un concepto de clase, todavía no tiene datos de envío.",
     herramientas: ["HTML", "CSS", "MailerLite", "GitHub Pages"],
     familias: ["Email marketing"],
+    galeria: ["trabajos/halloween/catalogo/1.jpg", "trabajos/halloween/catalogo/2.jpg", "trabajos/halloween/catalogo/3.jpg", "trabajos/halloween/catalogo/4.jpg", "trabajos/halloween/catalogo/5.jpg"],
     imagen: "trabajos/halloween/portada.jpg",
     objeto: "trabajos/halloween/p3d-bote-bruja.png",
     extras: ["trabajos/halloween/p3d-tarro-calabaza-cristal.png", "trabajos/halloween/p3d-perfume.png", "trabajos/halloween/p3d-playmobil-fantasma.png", "trabajos/halloween/p3d-tarro-calabaza-ceramica.png"],
@@ -310,7 +374,8 @@ const PROYECTOS = [
     solucion: "Diseñé la página con un formulario en la cabecera y otro al final, tarjetas de beneficios con ventanas emergentes, un carrusel de reseñas y textos legales. Con Apps Script, cada alta se guarda en Google Sheets y recibe un email de bienvenida distinto según la opción que marque.",
     resultado: "Un embudo de captación completo, de la visita al email de bienvenida, sin herramientas de pago. Aprendí a separar los consentimientos y a automatizar el seguimiento de leads.",
     herramientas: ["HTML", "CSS", "JavaScript", "Google Apps Script", "Google Sheets"],
-    familias: ["Web y landing pages", "Captación y RGPD", "Automatización"],
+    familias: ["Web y landing pages", "Fidelización", "Captación y RGPD", "Automatización"],
+    galeria: ["trabajos/hemkansla/catalogo/1.jpg", "trabajos/hemkansla/catalogo/2.jpg", "trabajos/hemkansla/catalogo/3.jpg", "trabajos/hemkansla/catalogo/4.jpg", "trabajos/hemkansla/catalogo/5.jpg"],
     imagen: "trabajos/hemkansla/portada.jpg",
     enlace: "trabajos/hemkansla/",
     // CLAVES: lo que sale al pulsar la «i» amarilla de la ventana.
