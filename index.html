@@ -222,6 +222,24 @@ footer{padding:28px clamp(16px,2.4vw,32px) 80px;display:flex;justify-content:spa
   .claves{top:auto;left:0;width:auto;height:58%;border-left:0;border-top:1px solid rgba(0,0,0,.08);border-radius:18px 18px 0 0;transform:translateY(102%)}
 }
 .case .hint{text-align:center;font-size:13px;opacity:.65;margin-top:14px}
+/* Bloque para Recursos Humanos: justo debajo de la ventana del trabajo */
+.rrhh{margin-top:clamp(36px,5vw,56px);padding:clamp(22px,3.4vw,40px);border-radius:var(--r);background:color-mix(in srgb,var(--case-ink) 7%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--case-ink) 12%,transparent)}
+.rrhh .cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px}
+.rrhh h3{font-weight:400;font-size:clamp(21px,2.3vw,28px);letter-spacing:-.03em;line-height:1.15}
+.rrhh .eti{font-size:12px;padding:5px 11px;border-radius:999px;background:var(--case-ink);color:var(--case-bg)}
+.rrhh .aporta{margin-top:18px;font-size:clamp(16px,1.5vw,18px);line-height:1.5;letter-spacing:-.01em;max-width:62ch}
+.rrhh .datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 28px;margin-top:26px}
+.rrhh .datos dt{font-size:12px;opacity:.6}
+.rrhh .datos dd{margin-top:6px;line-height:1.45}
+.rrhh .chips{display:flex;flex-wrap:wrap;gap:6px}
+.rrhh .chips span{font-size:13px;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--case-ink) 10%,transparent)}
+.rrhh .grupos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,40px);margin-top:30px}
+.rrhh h4{font-weight:500;font-size:13px;opacity:.65;margin-bottom:12px}
+.rrhh ul{list-style:none;display:grid;gap:8px}
+.rrhh li{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--case-bg) 78%,#fff 22%);box-shadow:0 0 0 1px color-mix(in srgb,var(--case-ink) 8%,transparent)}
+.rrhh li b{display:block;font-weight:500;font-size:14px;line-height:1.3}
+.rrhh li span{display:block;font-size:13px;line-height:1.45;opacity:.78;margin-top:3px}
+@media (max-width:720px){ .rrhh .grupos{grid-template-columns:1fr} }
 .case .txt{max-width:560px;margin:clamp(60px,8vw,96px) auto 0}
 .case h2{font-weight:400;font-size:clamp(26px,3.2vw,38px);line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
 .case .meta{margin-top:10px;font-size:13px;opacity:.6}
@@ -593,6 +611,25 @@ function vistaDe(p){
   if (!/^https?:/i.test(e)) return "web";
   return "";
 }
+/* Lo que busca Recursos Humanos: qué demuestra el trabajo, en 30 segundos (p.rrhh) */
+function bloqueRRHH(p){
+  const r = p.rrhh; if (!r) return "";
+  const lista = (t, xs) => (xs||[]).length ? `<div><h4>${t}</h4><ul>${xs.map(x=>`<li><b>${esc(x.titulo)}</b><span>${esc(x.texto)}</span></li>`).join("")}</ul></div>` : "";
+  const dato = (t, v) => v && !pendiente(v) ? `<div><dt>${t}</dt><dd>${v}</dd></div>` : "";
+  const chips = xs => `<span class="chips">${xs.map(x=>`<span>${esc(x)}</span>`).join("")}</span>`;
+  const tipo = [ctxTexto(p.contexto), p.contexto === "Clase" ? "concepto académico" : ""].filter(Boolean).join(", ");
+  return `<section class="rrhh" aria-labelledby="c-rrhh">
+    <div class="cab"><h3 id="c-rrhh">Lo que demuestra este trabajo</h3><span class="eti">Para Recursos Humanos</span></div>
+    ${r.aporta ? `<p class="aporta">${esc(r.aporta)}</p>` : ""}
+    <dl class="datos">
+      ${dato("Puestos en los que encaja", (r.puestos||[]).length ? chips(r.puestos) : "")}
+      ${dato("Mi papel", r.papel ? esc(r.papel) : "")}
+      ${dato("Tipo de trabajo", tipo ? esc(tipo.charAt(0).toUpperCase() + tipo.slice(1)) : "")}
+      ${dato("Herramientas", (p.herramientas||[]).length ? esc(p.herramientas.join(", ")) : "")}
+    </dl>
+    <div class="grupos">${lista("Competencias técnicas", r.tecnicas)}${lista("Competencias transversales", r.transversales)}</div>
+  </section>`;
+}
 /* Páginas de un trabajo: una sola o varias en pestañas (p.paginas) */
 const paginasDe = p => (p.paginas && p.paginas.length) ? p.paginas : [{ nombre: "", enlace: p.enlace, claves: p.claves }];
 const listaClaves = cl => cl.length
@@ -651,6 +688,7 @@ function pintarCaso(i){
   const sig = lista[(i+1) % lista.length];
   $("case-in").innerHTML = `
     ${vistaDe(p) ? ventanaViva(p) : `<div class="hero-w" id="c-hero">${visual(p, true)}</div>`}
+    ${bloqueRRHH(p)}
     <div class="txt">
       <h2 id="c-title">${esc(p.titulo)}</h2>
       <p class="meta">${esc([p.categoria, ctxTexto(p.contexto), fechaTexto(p.fecha)].filter(Boolean).join(", "))}</p>

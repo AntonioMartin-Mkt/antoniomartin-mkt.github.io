@@ -93,6 +93,24 @@ const PROYECTOS = [
     imagen: "trabajos/bonacine/portada.jpg",
     vista: "web",
     enlace: "trabajos/bonacine/",
+    rrhh: {
+      puestos: ["Marketing digital", "Marketing local", "Diseño web", "Atención al cliente digital"],
+      tecnicas: [
+        { titulo: "Chatbot", texto: "Asistente propio por palabras clave con 10 intenciones, sin IA ni coste." },
+        { titulo: "Web y landing", texto: "Dos piezas conectadas: una para informar y otra con un solo objetivo de conversión." },
+        { titulo: "Programa de fidelización", texto: "Tarjeta de residente de 2 € con código para canjear en taquilla." },
+        { titulo: "Captación con RGPD", texto: "Consentimientos separados, sin marcar y con su enlace legal." },
+        { titulo: "Copy local", texto: "Tono cercano de pueblo frente a la competencia real: ir al cine de la ciudad." },
+        { titulo: "Medición", texto: "KPI previstos: conversión del formulario, clics en el CTA y consultas al chatbot." }
+      ],
+      transversales: [
+        { titulo: "Conocer al público", texto: "Pensado para los vecinos de Bonares y lo que les hace dudar." },
+        { titulo: "Resolución de problemas", texto: "Un chatbot que responde dudas sin personal ni servidor." },
+        { titulo: "Organización", texto: "Contenido centralizado: un archivo alimenta chatbot y preguntas frecuentes." },
+        { titulo: "Visión de producto", texto: "Web, landing, chatbot y registro funcionan como un solo sistema." }
+      ],
+      aporta: "Puedo dar a un negocio local una web completa con atención automática y un sistema para convertir visitas en clientes habituales."
+    },
     // PÁGINAS: pestañas dentro de la ventana del trabajo, cada una con sus claves (la «i» amarilla).
     paginas: [
       {
@@ -166,7 +184,53 @@ const PROYECTOS = [
     objeto: "trabajos/miflshakes/heroe.png",
     extras: ["trabajos/miflshakes/villano.png"],
     vista: "web",
-    enlace: "trabajos/miflshakes/"
+    enlace: "trabajos/miflshakes/",
+    claves: [
+      { tipo: "Copy", titulo: "La campaña explicada en una línea", donde: ".portada h1, .portada .lead",
+        texto: "«SHAKE WEEK» y debajo todo lo que hay que saber: «5 días, 5 juegos» y un 25% de descuento en cualquier producto para quien venza al Alter Ego. Qué es, cuánto dura y qué se gana, antes de hacer scroll." },
+      { tipo: "Storytelling", titulo: "Un héroe y un villano de marca", donde: ".duelo",
+        texto: "El vaso de Miflshakes en pixel art es el héroe y su doble corrupto, el «Alter Ego», el villano. Convierte una promoción en una historia con un enemigo al que ganar, y los personajes se reutilizan en los juegos, en el email y en redes." },
+      { tipo: "CTA", titulo: "Un botón principal y uno de apoyo", donde: "#ctaJugar, .portada .ctas .boton:not(.rojo)",
+        texto: "«Jugar el reto de hoy» en rojo, en primera persona y con la acción del día. Al lado, «Cómo funciona» en segundo plano para quien necesita entenderlo antes de jugar." },
+      { tipo: "Gamificación", titulo: "Tarjeta de sellos y racha", donde: "#sellos, .racha",
+        texto: "Cada día superado sella la tarjeta y llena la barra de racha. Si te saltas un día, la racha vuelve a empezar: el miedo a perder lo conseguido es lo que hace volver cinco días seguidos." },
+      { tipo: "UX", titulo: "Las reglas en tres pasos", donde: "#como .pasos",
+        texto: "Regístrate, juega cada día y canjea tu 25%. Tres pasos numerados que resuelven las dudas sin leer las bases." },
+      { tipo: "Opt-in", titulo: "Consentimientos separados", donde: "#form .check",
+        texto: "La privacidad y las bases de la promoción son obligatorias; las ofertas por email, opcionales. Van en casillas distintas, sin marcar y señaladas como obligatoria u opcional, como pide el RGPD." },
+      { tipo: "Recompensa", titulo: "Un cupón que se ve antes de ganarlo", donde: "#cupon",
+        texto: "El -25% está a la vista desde el principio, pero bloqueado: el código se desbloquea con los cinco sellos. Ver el premio motiva a seguir jugando." },
+      { tipo: "Viralidad", titulo: "«Reta a un amigo»", donde: "#compartir",
+        texto: "Un botón para compartir el reto. Cada jugador puede traer a otro, y la campaña crece sin inversión en medios." },
+      { tipo: "Conversión", titulo: "Dónde gastar el descuento", donde: ".productos",
+        texto: "«¿Para qué perdérselo? Usa nuestro descuento.» Una rejilla de productos de la marca justo después del cupón, para que el juego termine en una compra." },
+      { tipo: "Demo", titulo: "Modo demo para probarlo todo", donde: ".modo",
+        texto: "En modo «Campaña» se desbloquea un juego al día. En modo «Demo» se pueden jugar los cinco seguidos, para que quien revise el trabajo lo vea entero sin esperar una semana." },
+      { tipo: "Legal", titulo: "Bases y políticas en el pie", donde: '.pie nav[aria-label="Legal"]',
+        texto: "Bases legales de la promoción, aviso legal, términos, cookies, privacidad, envíos, devoluciones y desistimiento. Al ser un concepto de clase, cada enlace abre un aviso; en una campaña real llevaría su texto completo." },
+      { tipo: "Videojuegos", titulo: "Cinco juegos programados desde cero",
+        texto: "Plataformas, atrapar toppings, vuelo, carrera y jefe final, en JavaScript con canvas y sonido con Web Audio. El día 1 es un nivel arcade de corre y dispara con jefe de tres fases, parry y tarjeta de puntuación. Funcionan en móvil y en ordenador." },
+      { tipo: "Automatización", titulo: "Lo que pasa detrás",
+        texto: "Con Google Apps Script cada alta y cada victoria se guardan en Google Sheets, y al completar la semana se envía por email el código del 25%." }
+    ],
+    rrhh: {
+      puestos: ["Marketing digital", "Growth / fidelización", "Campañas promocionales", "Contenido interactivo"],
+      tecnicas: [
+        { titulo: "Diseño de campañas de fidelización", texto: "Mecánica de 5 días pensada para crear hábito, con premio y regla de racha." },
+        { titulo: "Gamificación", texto: "Sellos, racha, recompensa bloqueada y reto social aplicados a un objetivo de negocio." },
+        { titulo: "Captación de leads con RGPD", texto: "Formulario con consentimientos separados y opt-in comercial opcional." },
+        { titulo: "Programación web", texto: "Landing y 5 videojuegos en HTML, CSS y JavaScript, jugables en móvil." },
+        { titulo: "Automatización", texto: "Registro, seguimiento y envío del código con Apps Script y Google Sheets." },
+        { titulo: "Medición", texto: "KPI definidos antes del lanzamiento: registros, tasa de opt-in y racha completada." }
+      ],
+      transversales: [
+        { titulo: "Creatividad con objetivo", texto: "Una idea original al servicio de una meta concreta: que el cliente vuelva." },
+        { titulo: "Storytelling de marca", texto: "Personajes propios que dan coherencia a toda la campaña." },
+        { titulo: "Autonomía técnica", texto: "Resuelvo la parte técnica sin depender de desarrolladores." },
+        { titulo: "Pensar en quien evalúa", texto: "Añadí un modo demo para que el trabajo se pueda revisar en minutos." }
+      ],
+      aporta: "Puedo llevar una campaña de fidelización de la idea al prototipo funcional: estrategia, creatividad, desarrollo y datos."
+    }
   },
   {
     titulo: "Newsletter de Halloween para El Corte Inglés",
@@ -207,7 +271,25 @@ const PROYECTOS = [
         texto: "Morado noche (#4B2382) de fondo, para crear la atmósfera de la fiesta. Naranja calabaza (#F08A3C) solo en botones, precios y descuentos: es el único color cálido, así que la mirada va directa a la acción. Crema (#F3EBDD) en lugar de blanco puro para leer cómodo sobre oscuro, y gris carbón (#211E27) en las tarjetas para que los productos destaquen." },
       { tipo: "Técnica", titulo: "Hecho para que funcione en cualquier bandeja",
         texto: "Programado a mano en HTML para email: tablas, estilos en línea, botones especiales para Outlook y diseño oscuro preparado para que Gmail no lo invierta. Se adapta al móvil, las imágenes llevan texto alternativo y el pie incluye datos de la empresa, privacidad y baja. Montado y enviado desde MailerLite." }
-    ]
+    ],
+    rrhh: {
+      puestos: ["Email marketing", "CRM", "Marketing digital", "E-commerce"],
+      tecnicas: [
+        { titulo: "HTML para email", texto: "Plantilla programada a mano con tablas, estilos en línea y botones para Outlook." },
+        { titulo: "Plataforma de email", texto: "Campaña montada en MailerLite e imágenes alojadas en GitHub Pages." },
+        { titulo: "Copy y CTA", texto: "Un solo botón principal, repetido al final, y textos con el tono de la campaña." },
+        { titulo: "Técnicas de conversión", texto: "Cupón, cuenta atrás, envío gratis y etiquetas de descuento en cada producto." },
+        { titulo: "Compatibilidad y accesibilidad", texto: "Móvil, modo oscuro, texto alternativo y pie legal con baja." },
+        { titulo: "Dirección visual", texto: "Paleta con función: el naranja solo donde se quiere el clic." }
+      ],
+      transversales: [
+        { titulo: "Atención al detalle", texto: "Probado para que se vea bien en Gmail, Outlook y el móvil." },
+        { titulo: "Pensamiento de cliente", texto: "Cada recurso tiene un motivo: atención, deseo, urgencia o acción." },
+        { titulo: "Creatividad dentro de límites", texto: "Interactividad sin JavaScript, que los correos no admiten." },
+        { titulo: "Aprendizaje autónomo", texto: "HTML de email y MailerLite aprendidos para este trabajo." }
+      ],
+      aporta: "Puedo diseñar, programar y montar newsletters de temporada listas para enviar, cuidando la entrega y la conversión."
+    }
   },
   {
     titulo: "Landing de captación «Family Club» con altas automáticas",
@@ -245,6 +327,23 @@ const PROYECTOS = [
         texto: "Política de privacidad, cookies, términos y condiciones, garantía legal, contacto, derechos RGPD y baja de los correos, cada uno con su texto. La baja aparece dos veces para que darse de baja sea tan fácil como apuntarse." },
       { tipo: "Automatización", titulo: "Lo que pasa al pulsar el botón",
         texto: "Con Google Apps Script cada alta se guarda en Google Sheets y recibe un email de bienvenida distinto según las casillas que haya marcado." }
-    ]
+    ],
+    rrhh: {
+      puestos: ["Marketing digital", "Captación / lead generation", "CRM", "Diseño web"],
+      tecnicas: [
+        { titulo: "Landing de conversión", texto: "Formulario arriba, beneficios, reseñas y un segundo formulario al final." },
+        { titulo: "RGPD aplicado", texto: "Un consentimiento por finalidad, casillas sin marcar y pie legal completo." },
+        { titulo: "Copywriting", texto: "Titular que vende pertenencia y CTA en primera persona." },
+        { titulo: "Automatización de leads", texto: "Altas en Google Sheets y email de bienvenida según el consentimiento." },
+        { titulo: "Programación web", texto: "Página hecha desde cero en HTML, CSS y JavaScript." }
+      ],
+      transversales: [
+        { titulo: "Visión de embudo", texto: "Pienso en todo el recorrido: de la visita al email de bienvenida." },
+        { titulo: "Responsabilidad", texto: "Cumplir la ley de protección de datos desde el diseño, no al final." },
+        { titulo: "Optimización de recursos", texto: "Un embudo completo sin herramientas de pago." },
+        { titulo: "Honestidad con el usuario", texto: "Reseñas marcadas como ejemplo y baja tan fácil como el alta." }
+      ],
+      aporta: "Puedo crear y automatizar un embudo de captación que cumple el RGPD, sin necesitar herramientas de pago."
+    }
   }
 ];

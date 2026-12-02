@@ -19,5 +19,8 @@
 - [ ] BonaCine: sustituir las reseñas de ejemplo de la landing (tarjeta.js) por opiniones reales de personas reales.
 - [ ] BonaCine: pegar los enlaces de redes en `REDES` (peliculas.js) si se crean perfiles.
 
+## Bloque «Lo que demuestra este trabajo» (Recursos Humanos)
+- [ ] Rellenar `papel` en el `rrhh` de cada trabajo («Individual» o «En grupo de X, me encargué de…»). Mientras esté vacío, no se muestra.
+
 ## Repositorio
 - [ ] Revisar y fusionar o borrar las ramas sueltas `claude/…`.
