@@ -70,6 +70,9 @@ const PERFIL = {
    OBJETO: un PNG recortado (sin fondo) del trabajo; sale flotando en 3D
            en la portada. Si no hay, se usa la imagen en una ventana.
    EXTRAS: hasta 4 PNG recortados más; flotan desenfocados al fondo.
+   FAMILIAS: en qué ramas del catálogo (el mapa mental) aparece el trabajo.
+             Un trabajo puede estar en varias. Si no lo pones, se usa su categoría.
+             Usa siempre el mismo nombre para la misma familia.
    VISTA: cómo se ve el trabajo dentro de su ventana (opcional):
           "web" (una página), "email" (ventana estrecha) o "documento" (PDF).
           Si no lo pones, se deduce del enlace: un .pdf es "documento" y
@@ -90,6 +93,7 @@ const PROYECTOS = [
     solucion: "En la web, la película de la semana ocupa la portada en horizontal, seguida de un carrusel vertical de carteles, un calendario con la ocupación de cada sala, mapa, preguntas frecuentes y un chatbot programado por palabras clave, sin IA. La landing tiene un solo objetivo: pedir la tarjeta. Una tarjeta en 3D que se gira muestra el nombre mientras se escribe, el formulario separa términos y privacidad, y las reseñas abren la participación.",
     resultado: "Web y landing completas, adaptadas a móvil y conectadas entre sí, con el registro preparado para Google Sheets con Apps Script. Al ser un concepto de clase aún no tienen datos; los KPI previstos son la conversión del formulario, los clics en «Quiero mi tarjeta» y las consultas al chatbot.",
     herramientas: ["HTML", "CSS", "JavaScript", "Chatbot por palabras clave", "Google Apps Script", "Google Sheets"],
+    familias: ["Web y landing pages", "Chatbots", "Captación y RGPD", "Automatización"],
     imagen: "trabajos/bonacine/portada.jpg",
     vista: "web",
     enlace: "trabajos/bonacine/",
@@ -180,6 +184,7 @@ const PROYECTOS = [
     solucion: "Diseñé una landing con tarjeta de sellos y cinco juegos programados en JavaScript (plataformas, atrapar toppings, vuelo, carrera y jefe final), con el vaso pixel art de la marca como héroe y su doble corrupto, el «Alter Ego», como villano. El primer día es un nivel arcade de corre y dispara con jefe final de tres fases, parry y tarjeta de puntuación. El registro separa el consentimiento obligatorio del comercial y, con Apps Script, guarda cada alta y cada victoria en Google Sheets y envía el código del 25% al completar la semana.",
     resultado: "Campaña jugable de principio a fin, con modo demo para probar los 5 días sin esperar. Al ser un concepto de clase aún no tiene datos; los KPI previstos son registros, tasa de opt-in comercial y porcentaje que completa la racha.",
     herramientas: ["HTML", "CSS", "JavaScript (canvas)", "Web Audio", "Google Apps Script", "Google Sheets"],
+    familias: ["Web y landing pages", "Gamificación", "Captación y RGPD", "Automatización"],
     imagen: "trabajos/miflshakes/portada.jpg",
     objeto: "trabajos/miflshakes/heroe.png",
     extras: ["trabajos/miflshakes/villano.png"],
@@ -209,7 +214,7 @@ const PROYECTOS = [
       { tipo: "Legal", titulo: "Bases y políticas en el pie", donde: '.pie nav[aria-label="Legal"]',
         texto: "Bases legales de la promoción, aviso legal, términos, cookies, privacidad, envíos, devoluciones y desistimiento. Al ser un concepto de clase, cada enlace abre un aviso; en una campaña real llevaría su texto completo." },
       { tipo: "Videojuegos", titulo: "Cinco juegos programados desde cero",
-        texto: "Plataformas, atrapar toppings, vuelo, carrera y jefe final, en JavaScript con canvas y sonido con Web Audio. El día 1 es un nivel arcade de corre y dispara con jefe de tres fases, parry y tarjeta de puntuación. Funcionan en móvil y en ordenador." },
+        texto: "La Fábrica Glitch, Lluvia de toppings, Laberinto glitch, La Batitorre y Duelo final, en JavaScript con canvas y sonido con Web Audio. El día 1 es un nivel arcade de corre y dispara con jefe de tres fases, parry y tarjeta de puntuación; el día 5, un duelo 1 contra 1 con el Alter Ego. Funcionan en móvil y en ordenador." },
       { tipo: "Automatización", titulo: "Lo que pasa detrás",
         texto: "Con Google Apps Script cada alta y cada victoria se guardan en Google Sheets, y al completar la semana se envía por email el código del 25%." }
     ],
@@ -245,6 +250,7 @@ const PROYECTOS = [
     solucion: "Programé la plantilla en HTML para email (tablas, estilos en línea y botones compatibles con Outlook). Diseñé una cabecera animada con un castillo y el logo iluminado, titulares con tipografía de Halloween, murciélagos animados, pegatinas que enlazan a cada producto y un bloque «¿Truco o trato?» con código de descuento. Alojé las imágenes en GitHub Pages y monté la campaña en MailerLite.",
     resultado: "Campaña lista en MailerLite, adaptada al móvil y con 8 productos enlazados. Al ser un concepto de clase, todavía no tiene datos de envío.",
     herramientas: ["HTML", "CSS", "MailerLite", "GitHub Pages"],
+    familias: ["Email marketing"],
     imagen: "trabajos/halloween/portada.jpg",
     objeto: "trabajos/halloween/p3d-bote-bruja.png",
     extras: ["trabajos/halloween/p3d-tarro-calabaza-cristal.png", "trabajos/halloween/p3d-perfume.png", "trabajos/halloween/p3d-playmobil-fantasma.png", "trabajos/halloween/p3d-tarro-calabaza-ceramica.png"],
@@ -304,6 +310,7 @@ const PROYECTOS = [
     solucion: "Diseñé la página con un formulario en la cabecera y otro al final, tarjetas de beneficios con ventanas emergentes, un carrusel de reseñas y textos legales. Con Apps Script, cada alta se guarda en Google Sheets y recibe un email de bienvenida distinto según la opción que marque.",
     resultado: "Un embudo de captación completo, de la visita al email de bienvenida, sin herramientas de pago. Aprendí a separar los consentimientos y a automatizar el seguimiento de leads.",
     herramientas: ["HTML", "CSS", "JavaScript", "Google Apps Script", "Google Sheets"],
+    familias: ["Web y landing pages", "Captación y RGPD", "Automatización"],
     imagen: "trabajos/hemkansla/portada.jpg",
     enlace: "trabajos/hemkansla/",
     // CLAVES: lo que sale al pulsar la «i» amarilla de la ventana.
