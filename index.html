@@ -75,14 +75,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 1px 0 rgba(255,255,255,.9),0 10px 40px rgba(20,20,20,.10),0 1px 2px rgba(20,20,20,.06);
   transform-origin:0 50%;visibility:hidden;opacity:0}
 .dock.on{visibility:visible;opacity:1}
-.dock .x{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--grey);transition:background-color .2s,color .2s}
+/* Más grande y con efecto lupa: los iconos crecen hacia abajo al pasar el ratón y apartan a sus vecinos */
+.dock{height:68px;padding:8px 10px;gap:6px;align-items:flex-start;overflow:visible}
+.dock .x{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:var(--grey);transition:background-color .2s,color .2s}
+.dock .x svg{width:18px;height:18px}
 .dock .x:hover{background:rgba(20,20,20,.06);color:var(--ink)}
-.dock .sep{width:1px;height:20px;background:var(--line);margin:0 2px}
-.dock .it{position:relative;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;transition:transform .3s var(--spring),background-color .2s}
+.dock .sep{width:1px;height:30px;background:var(--line);margin:11px 4px 0;flex:none}
+.dock .it{--s:52px;position:relative;flex:none;width:var(--s);height:var(--s);border-radius:calc(var(--s) * .27);display:grid;place-items:center;transition:background-color .2s}
 .dock .it:hover,.dock .it[aria-current="true"]{background:rgba(255,255,255,.75)}
-.dock .it img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.15))}
-.dock .it img.cover{object-fit:cover;border-radius:7px;box-shadow:0 0 0 1px var(--line)}
-.dock .it .sw{width:28px;height:28px;border-radius:8px;background:var(--c1);display:grid;place-items:center;font:600 13px/1 var(--sans);color:var(--t1);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.dock .it img{width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.18))}
+.dock .it img.cover{object-fit:cover;border-radius:calc(var(--s) * .2);box-shadow:0 0 0 1px var(--line),0 4px 10px rgba(0,0,0,.12)}
+.dock .it .sw{width:80%;height:80%;border-radius:calc(var(--s) * .2);background:var(--c1);display:grid;place-items:center;font:600 13px/1 var(--sans);color:var(--t1);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 .dock .it .tip{position:absolute;top:calc(100% + 8px);left:50%;translate:-50% 0;white-space:nowrap;font-size:12px;color:var(--ink);background:rgba(255,255,255,.9);backdrop-filter:blur(10px);padding:4px 9px;border-radius:999px;box-shadow:0 0 0 1px var(--line),0 4px 14px rgba(0,0,0,.06);opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .25s var(--ease);pointer-events:none}
 .dock .it:hover .tip,.dock .it:focus-visible .tip{opacity:1;transform:none}
 
@@ -316,7 +319,9 @@ footer{padding:28px clamp(16px,2.4vw,32px) 80px;display:flex;justify-content:spa
   .cols{grid-template-columns:1fr}
   .cap{bottom:64px}
   .bottom{font-size:11px}
-  .dock{top:auto;bottom:14px}
+  .dock{top:auto;bottom:14px;height:58px;padding:7px 8px;gap:4px;overflow-x:auto}
+  .dock .x,.dock .it{--s:44px;width:44px;height:44px}
+  .dock .sep{margin-top:7px}
   .dock .it .tip{top:auto;bottom:calc(100% + 8px)}
   .case .hero-w{aspect-ratio:4/5}
   .live{height:72dvh}
@@ -716,16 +721,28 @@ dock.addEventListener("click", e=>{
   else irA("#" + p._id);
 });
 function marcar(id){ dock.querySelectorAll(".it").forEach((it,k)=> it.setAttribute("aria-current", lista[k]._id === id)); }
-/* Efecto lupa en la burbuja */
+/* Efecto lupa en la barra: el icono bajo el ratón crece y los de al lado le siguen, con suavidad */
 if (!TACTIL && !QUIETO) {
-  const its = () => dock.querySelectorAll(".it");
-  dock.addEventListener("pointermove", e=>{
-    its().forEach(it=>{
-      const r = it.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width/2));
-      it.style.transform = `scale(${1 + Math.max(0, .32 - d/260)})`;
+  const BASE = 52, MAX = 88, ALCANCE = 80;
+  let raton = null, anim = 0;
+  const tam = new Map();
+  function paso(){
+    let moviendo = false;
+    dock.querySelectorAll(".it").forEach(it => {
+      const r = it.getBoundingClientRect(), centro = r.left + r.width / 2;
+      const meta = raton === null ? BASE : BASE + (MAX - BASE) * Math.exp(-((raton - centro) ** 2) / (2 * ALCANCE ** 2));
+      const ahora = tam.get(it) ?? BASE, nuevo = ahora + (meta - ahora) * .24;
+      if (Math.abs(meta - nuevo) > .15) moviendo = true;
+      tam.set(it, nuevo);
+      it.style.setProperty("--s", nuevo.toFixed(2) + "px");
     });
-  });
-  dock.addEventListener("pointerleave", ()=> its().forEach(it=> it.style.transform = ""));
+    anim = moviendo ? requestAnimationFrame(paso) : 0;
+  }
+  const mover = () => { if (!anim) anim = requestAnimationFrame(paso); };
+  dock.addEventListener("pointermove", e => { raton = e.clientX; mover(); });
+  dock.addEventListener("pointerleave", () => { raton = null; mover(); });
+  /* Al pulsar, el icono da un pequeño bote */
+  dock.addEventListener("pointerdown", e => { const it = e.target.closest(".it"); if (it && MOTOR) gsap.fromTo(it, { y: 0 }, { y: 6, duration: .12, yoyo: true, repeat: 1, ease: "power2.out" }); });
 }
 
 /* ---------- Ficha del trabajo: se abre creciendo desde su ventana ---------- */
