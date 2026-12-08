@@ -1,8 +1,8 @@
 /**
- * SHAKE WEEK · Miflshakes | Backend (Google Apps Script)
+ * SHAKE WEEK · Milfshakes | Backend (Google Apps Script)
  * Proyecto académico — CFGS Marketing y Publicidad
  *
- * Hoja: «Shake Week · Participantes (Miflshakes)», pestaña «Participantes».
+ * Hoja: «Shake Week · Participantes (Milfshakes)», pestaña «Participantes».
  * UNA FILA POR PERSONA: el email es único. Si alguien vuelve a registrarse con
  * el mismo email no se crea otra fila; se le devuelve su progreso.
  *
@@ -28,7 +28,7 @@
 const CONFIG = {
   SHEET_ID: '1pw7ueWZZdCfuZN3dg1f9u2rOlHzF6nfB_jDfhcpJ-B4',
   PESTANA: 'Participantes',
-  MARCA: 'Miflshakes',
+  MARCA: 'Milfshakes',
   ZONA: 'Europe/Madrid',
   VALIDEZ_DIAS: 30,
 };

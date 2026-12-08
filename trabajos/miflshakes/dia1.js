@@ -2,7 +2,7 @@
    SHAKE WEEK · DÍA 1 — «LA FÁBRICA GLITCH»
    Run 'n gun arcade inspirado en los niveles de corre y dispara
    de los años 30: tramo de plataformas + jefe final con 3 fases.
-   Héroe: Miflshakes · Villano: Alter Ego (versión glitch)
+   Héroe: Milfshakes · Villano: Alter Ego (versión glitch)
    ============================================================= */
 (() => {
   "use strict";
@@ -751,7 +751,7 @@
       menu.innerHTML = `<div class="caja">
         <p class="pre">SHAKE WEEK · DÍA 1</p>
         <h1>LA FÁBRICA<br><span>GLITCH</span></h1>
-        <p class="hist">El Alter Ego ha corrompido la fábrica de Miflshakes. Crúzala disparando y derrótalo en su guarida.</p>
+        <p class="hist">El Alter Ego ha corrompido la fábrica de Milfshakes. Crúzala disparando y derrótalo en su guarida.</p>
         <div class="eleccion"><span class="et">DIFICULTAD</span>
           ${Object.entries(DIFS).map(([k, d]) => `<button class="op ${k === dif ? "sel" : ""}" data-dif="${k}">${d.nombre}${k === "facil" ? " ★" : ""}</button>`).join("")}
         </div>
@@ -912,7 +912,7 @@
     if (cx > -220 && cx < W + 20) {
       ctx.fillStyle = "#1a0710"; ctx.fillRect(cx, 60, 200, 46);
       ctx.strokeStyle = (Math.floor(reloj * 3) % 7) ? PAL.rojo : "#5a0f1c"; ctx.lineWidth = 3; ctx.strokeRect(cx + 2, 62, 196, 42);
-      texto("MIFLSHAKES", cx + 100, 84, 12, (Math.floor(reloj * 3) % 7) ? PAL.rojo : "#5a0f1c", "center", "#1a0710");
+      texto("MILFSHAKES", cx + 100, 84, 12, (Math.floor(reloj * 3) % 7) ? PAL.rojo : "#5a0f1c", "center", "#1a0710");
     }
 
     if (glitchFondo > 0) {

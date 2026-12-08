@@ -1,6 +1,6 @@
 /* =============================================================
    SHAKE WEEK · DÍA 3 — «LABERINTO GLITCH»
-   Comecocos arcade: el vaso Miflshakes recorre un laberinto
+   Comecocos arcade: el vaso Milfshakes recorre un laberinto
    (diseño propio) comiéndose los toppings mientras cuatro clones
    glitch del Alter Ego lo persiguen.
    ============================================================= */

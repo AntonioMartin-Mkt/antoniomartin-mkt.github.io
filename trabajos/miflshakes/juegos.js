@@ -282,10 +282,10 @@
      DÍA 2 · MARTES — «Lluvia de toppings» (atrapar)
      ========================================================= */
   const lluvia = {
-    id: 2, dia: "Martes", titulo: "Lluvia de toppings",
-    historia: "El Alter Ego lanza ingredientes desde el techo, pero mezcla guindillas, sal y cebolla. Atrapa solo lo dulce.",
-    controles: "← → para moverte · Atrapa 25 toppings dulces en 40 segundos · Esquiva 🌶️ 🧂 🧅",
-    objetivo: "Atrapa 25 toppings",
+    id: 2, dia: "Martes", titulo: "Lluvia de toppings", enlace: "dia2.html",
+    historia: "El Alter Ego sobrevuela la heladería en su nube glitch y lanza ingredientes, sal, cebolla y bombas. Atrapa solo lo dulce en tres oleadas.",
+    controles: "← → para moverte · ESPACIO para el dash · Completa S·H·A·K·E encadenando toppings",
+    objetivo: "Supera las 3 oleadas",
     iniciar(g) {
       g.p = { x: W / 2, vx: 0, mira: 1, inv: 0, est: 1 };
       g.cosas = []; g.prox = 0.6; g.vidas = 3; g.atrapados = 0; g.meta = 25; g.resto = 40; g.combo = 0;

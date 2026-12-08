@@ -254,7 +254,7 @@
       if (on) { ctx.globalAlpha = 0.25; ctx.fillStyle = "#ff5fa8"; ctx.beginPath(); ctx.ellipse(110, 76, 80, 33, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
       ctx.lineWidth = 3; ctx.strokeStyle = on ? "#ff8ac4" : "#7a3a5a"; ctx.beginPath(); ctx.ellipse(110, 76, 70, 25, 0, 0, Math.PI * 2); ctx.stroke();
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.font = '12px "Press Start 2P", monospace'; ctx.fillStyle = "#000"; ctx.fillText("MIFLSHAKES", 111, 72); ctx.fillStyle = on ? "#7ff4ff" : "#2a6a72"; ctx.fillText("MIFLSHAKES", 110, 71);
+      ctx.font = '12px "Press Start 2P", monospace'; ctx.fillStyle = "#000"; ctx.fillText("MILFSHAKES", 111, 72); ctx.fillStyle = on ? "#7ff4ff" : "#2a6a72"; ctx.fillText("MILFSHAKES", 110, 71);
       ctx.font = '7px "Press Start 2P", monospace'; ctx.fillStyle = on ? "#fffaf0" : "#8a8a8a"; ctx.fillText("DINER · DESDE 1955", 110, 88);
       for (let i = 0; i < 4; i++) { ctx.fillStyle = ["#ff5fa8", "#ffe14a", "#2fe6ff", "#3dff7a"][(i + Math.floor(t * 4)) % 4]; ctx.fillRect(160 + i * 8, 222, 6, 18); }
       for (let i = 0; i < 3; i++) {

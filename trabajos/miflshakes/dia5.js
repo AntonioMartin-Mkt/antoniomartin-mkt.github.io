@@ -1,7 +1,7 @@
 /* =============================================================
    SHAKE WEEK · DÍA 5 — «DUELO FINAL»
    Juego de lucha 1 vs 1 al estilo de los arcades de los 90:
-   Miflshakes contra el Alter Ego. Al mejor de 3 rondas.
+   Milfshakes contra el Alter Ego. Al mejor de 3 rondas.
    ============================================================= */
 (() => {
   "use strict";
@@ -79,7 +79,7 @@
   const A = {};
   function nuevoLuchador(esIA) {
     return {
-      ia: esIA, nombre: esIA ? "ALTER EGO" : "MIFLSHAKES", x: esIA ? 460 : 180, y: SUELO, vx: 0, vy: 0, lado: esIA ? -1 : 1,
+      ia: esIA, nombre: esIA ? "ALTER EGO" : "MILFSHAKES", x: esIA ? 460 : 180, y: SUELO, vx: 0, vy: 0, lado: esIA ? -1 : 1,
       hp: 100, hpVis: 100, meter: 0, estado: "quieto", t: 0, golpe: null, stun: 0, inv: 0, flash: 0, agachado: false,
       bloqueando: false, golpeYaDado: false, estela: [], fantasmas: [], ultFantasma: 0, combo: 0, comboMax: 0, decision: 0, plan: null, anim: Math.random() * 5, enAire: false
     };
@@ -871,7 +871,7 @@
       menu.innerHTML = `<div class="caja">
         <p class="pre">SHAKE WEEK · DÍA 5 · COMBATE FINAL</p>
         <h1>DUELO<br><span>FINAL</span></h1>
-        <p class="hist">Se acabó esconderse. Sobre una roca en mitad del mar rojo, Miflshakes y el Alter Ego se enfrentan cara a cara. Gana 2 rondas y la Shake Week es tuya.</p>
+        <p class="hist">Se acabó esconderse. Sobre una roca en mitad del mar rojo, Milfshakes y el Alter Ego se enfrentan cara a cara. Gana 2 rondas y la Shake Week es tuya.</p>
         <div class="movs">
           <span><b>Z</b> puño</span><span><b>X</b> patada</span><span><b>↓ + X</b> barrida</span><span><b>X</b> en el aire: patada aérea</span>
           <span><b>C</b> Shake-ken (proyectil)</span><span><b>↑ + C</b> Pajitazo (gancho)</span><span><b>V</b> SÚPER: Batido Supremo</span><span><b>← atrás</b> bloquear</span>
