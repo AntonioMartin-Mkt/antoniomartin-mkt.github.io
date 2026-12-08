@@ -7,7 +7,7 @@
 (() => {
   // Pega aquí la URL de la aplicación web de Apps Script (acaba en /exec).
   // Mientras esté vacía, la web funciona en local (sin hoja) para poder enseñarla.
-  const SHEETS_URL = "";
+  const SHEETS_URL = "https://script.google.com/macros/s/AKfycbwAD6pnSB7SX-LacIa95NZnRYxHlnrFV-0wRtALbi-Gw3PVp3f9Y7gqPFAeK27jgHSu/exec";
 
   const CLAVE = "shakeweek-v1";
   const leer = () => { try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { return {}; } };
