@@ -479,6 +479,7 @@ function pintar() {
   $("#ctaJugar").disabled = !abierto;
   $("#ctaJugar").textContent = abierto ? `🥤 Jugar el reto de hoy: ${abierto.titulo}` : (completo ? "🏆 Semana completada" : "⏳ Vuelve mañana");
   if (est.usuario) { $("#ok").style.display = "block"; $("#ok").textContent = `¡Hola, ${est.usuario.nombre}! Ya estás dentro.`; }
+  else { $("#ok").style.display = "none"; }
 }
 function codigo() {
   if (est.modo === "campana" && est.codigoServidor) return est.codigoServidor;
