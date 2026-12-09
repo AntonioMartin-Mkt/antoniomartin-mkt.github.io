@@ -7,7 +7,8 @@
 <meta name="claude:search" content="Landing de clase para la campaña Winter Edition: sorteo de un viaje para dos personas a escalar una montaña de nivel medio con todo pagado. Fondo blanco plateado con rojo y amarillo, foto de una lata en una cima nevada, gama de latas, formulario de registro, noticias enlazadas y preguntas frecuentes. Proyecto académico, el formulario no envía datos.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Roboto+Slab:wght@600;700&display=swap">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 /* VOICE: la web de una marca de energía: limpia, segura, con aire y frases cortas.
    IDEA: página de campaña con la estructura de una web de marca: portada, gama, inscripción y noticias.
@@ -16,7 +17,7 @@
    LAYOUT: contenido a 1280px, tarjetas blancas sobre plata, una banda azul noche para las noticias. */
 :root{color-scheme:light;--bg:#EEF0F3;--card:#fff;--ink:#0A1633;--mute:#5A6477;--line:#D8DCE3;--red:#DB0A40;--redh:#B70836;--yel:#FFC906;--night:#0A1633}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
 img{display:block;max-width:100%}
@@ -28,38 +29,40 @@ img{display:block;max-width:100%}
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 18px;border:1px solid #B9C0CC;border-radius:999px;color:var(--ink);background:#fff;font-size:14px;font-weight:500;text-decoration:none}
 .pill:hover{border-color:var(--ink)}
 :focus-visible{outline:3px solid var(--yel);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.js [data-r]{opacity:0;transform:translateY(48px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js [data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-r]{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <style>
 .notice{margin:0;background:#E2E5EA;color:var(--mute);font-size:13px;text-align:center;padding:6px 16px;line-height:1.4}
-.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .w{display:flex;align-items:center;gap:28px;height:68px}
-.mark{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.01em}
-.mark i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFE066,var(--yel) 60%,#E0A800);display:inline-block}
-.mark span{color:var(--red)}
-.links{display:flex;gap:24px;margin-left:auto}
-.links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.nav{position:fixed;top:44px;left:50%;transform:translateX(-50%);z-index:20;width:min(920px,calc(100% - 28px));background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(10,22,51,.08);border-radius:999px;box-shadow:0 10px 30px rgba(10,22,51,.14);transition:top .3s}
+.nav.up{top:14px}
+.nav .w{display:flex;align-items:center;gap:24px;height:62px;padding:0 10px 0 26px;max-width:none}
+.mark{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:6px;color:var(--ink);text-decoration:none;line-height:1}
+.mark .the,.mark .ed{font:700 10px/1 Jost,sans-serif;letter-spacing:.06em;color:var(--ink)}
+.mark .the{grid-column:1;align-self:end}
+.mark .win{grid-column:1/3;grid-row:2;font:700 30px/0.95 "Roboto Slab",Georgia,serif;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1.3px var(--red)}
+.mark .ed{grid-column:1/3;grid-row:3;margin-top:2px;font-size:11px;letter-spacing:.08em}
+.links{display:flex;gap:26px;margin-left:auto}
+.links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:16px}
 .links a:hover{color:var(--red)}
-.out{color:var(--mute);font-size:14px;text-decoration:none;white-space:nowrap}
-.out:hover{color:var(--red)}
-.nav .cta{min-height:42px;padding:0 22px;font-size:15px}
-@media(max-width:900px){.links,.out{display:none}.nav .cta{margin-left:auto}}
+.nav .cta{min-height:44px;padding:0 22px;font-size:15px}
+@media(max-width:700px){.hero{padding-top:150px}.links{display:none}.nav .cta{margin-left:auto}.nav .w{padding-left:20px}}
 </style>
 <p class="notice">Proyecto académico de Marketing Digital (IES Las Salinas). No es una web oficial de Red Bull ni un sorteo real: el formulario no guarda ni envía datos.</p>
-<header class="nav">
+<header class="nav" id="nav">
   <div class="w">
-    <a class="mark" href="#top"><i aria-hidden="true"></i>Winter <span>Edition</span></a>
-    <nav class="links" aria-label="Secciones"><a href="#latas">Latas</a><a href="#premio">El premio</a><a href="#inscripcion">Inscripción</a><a href="#mas">Noticias</a><a href="#faq">Preguntas</a></nav>
-    <a class="out" href="https://www.redbull.com/es-es/" target="_blank" rel="noopener">redbull.com ↗</a>
+    <a class="mark" href="#top" aria-label="The Winter Edition"><span class="the">THE</span><span class="win">WINTER</span><span class="ed">EDITION</span></a>
+    <nav class="links" aria-label="Secciones"><a href="#premio">El premio</a><a href="#inscripcion">Inscripción</a><a href="#faq">Preguntas</a></nav>
     <a class="cta" href="#inscripcion">Participa</a>
   </div>
 </header>
 
 <style>
-.hero{padding-top:20px}
+.hero{padding-top:118px}
 .hbox{position:relative;border-radius:20px;overflow:hidden;background:var(--night);min-height:min(78vh,720px);display:flex;align-items:flex-end;color:#fff}
 .hbox>img{position:absolute;top:0;right:0;width:64%;height:100%;object-fit:cover;object-position:50% 30%}
 .hbox::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--night) 36%,rgba(10,22,51,.5) 52%,rgba(10,22,51,0) 72%)}
@@ -67,6 +70,9 @@ img{display:block;max-width:100%}
 .tag{display:inline-block;margin:0 0 18px;padding:6px 14px;border-radius:999px;background:var(--yel);color:var(--ink);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .hbox h1{font-size:clamp(46px,6.4vw,88px);font-weight:800;text-transform:uppercase;letter-spacing:-.015em;line-height:.98}
 .hbox p{font-size:clamp(17px,1.6vw,20px);color:#DCE2EE;margin:20px 0 28px;max-width:30em}
+.htxt>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}.htxt>*:nth-child(2){animation-delay:.1s}.htxt>*:nth-child(3){animation-delay:.2s}.htxt>*:nth-child(4){animation-delay:.3s}.htxt>*:nth-child(5){animation-delay:.4s}
+.hbox>img{animation:zoom 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}@keyframes zoom{from{transform:scale(1.08);opacity:.4}}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0;list-style:none}
 .facts li{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-size:14px;font-weight:500;white-space:nowrap}
 @media(max-width:760px){.hbox{display:block;min-height:0}.hbox>img{position:relative;width:100%;height:52vh;object-position:50% 25%}.hbox::after{inset:0 0 auto 0;height:52vh;background:linear-gradient(0deg,var(--night) 0%,rgba(10,22,51,0) 45%)}.htxt{margin-top:-60px}}
@@ -85,27 +91,31 @@ img{display:block;max-width:100%}
 </section>
 
 <style>
-.shead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px;flex-wrap:wrap}
-.cans{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
-.can{background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgba(10,22,51,.08);padding:28px 18px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);transition:box-shadow .25s,transform .25s;position:relative}
-.can:hover{box-shadow:0 14px 34px rgba(10,22,51,.14);transform:translateY(-3px)}
-.can h3{font-size:21px;font-weight:600}
+.drinks{background:#F7F7F7}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:44px}
+.shead h2{font-size:clamp(26px,2.4vw,32px);font-weight:600;letter-spacing:-.01em}
+.row{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.row::-webkit-scrollbar{display:none}
+.can{flex:0 0 clamp(240px,22vw,350px);height:clamp(380px,30vw,467px);background:#fff;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.04);display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#1A1A1A;overflow:hidden;scroll-snap-align:start;transition:box-shadow .3s}
+.can:hover{box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.can h3{font-size:clamp(20px,1.7vw,26px);font-weight:600;line-height:1.25;text-align:center;padding-top:clamp(28px,3vw,42px)}
 .can h3 span{display:block}
-.disc{width:120px;height:120px;border-radius:50%;margin:22px 0 18px;box-shadow:inset 0 -10px 20px rgba(0,0,0,.12),inset 0 10px 20px rgba(255,255,255,.4)}
-.can p{margin:0;color:var(--mute);font-size:15px}
-.can small{margin-top:14px;color:var(--red);font-weight:600;font-size:14px}
-.can .badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--yel);color:var(--ink);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;text-transform:uppercase}
-@media(max-width:1000px){.cans{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.cans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.can{flex:0 0 72%;scroll-snap-align:start}}
+.can img{margin-top:auto;width:72%;max-width:220px;height:auto;mix-blend-mode:multiply;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.can:hover img{transform:translateY(-10px)}
+.arrows{display:flex;gap:10px}
+.arrows button{width:40px;height:40px;border-radius:50%;border:1px solid #B9C0CC;background:#fff;cursor:pointer;font-size:18px;color:var(--ink)}
+.arrows button:hover{border-color:var(--ink)}
 </style>
-<section class="w sec" id="latas">
-  <div class="shead"><h2 class="st">Energy Drinks</h2><a class="pill" href="https://www.redbull.com/es-es/energydrink" target="_blank" rel="noopener">Ver todo ›</a></div>
-  <div class="cans">
-    <a class="can" href="https://www.redbull.com/es-es/energydrink/products/red-bull-energy-drink" target="_blank" rel="noopener"><h3><span>Red Bull</span>Energy Drink</h3><div class="disc" style="background:conic-gradient(from 200deg,#1B2F7A 0 50%,#D7DCE3 0 100%)"></div><p>La original</p><small>Ver lata ›</small></a>
-    <a class="can" href="https://www.redbull.com/es-es/energydrink/products/red-bull-sugarfree" target="_blank" rel="noopener"><h3><span>Red Bull</span>Sugarfree</h3><div class="disc" style="background:conic-gradient(from 200deg,#2EA3D8 0 50%,#E3E7EC 0 100%)"></div><p>Sin azúcares</p><small>Ver lata ›</small></a>
-    <a class="can" href="https://www.redbull.com/es-es/energydrink/products/red-bull-zero" target="_blank" rel="noopener"><h3><span>Red Bull</span>Zero</h3><div class="disc" style="background:conic-gradient(from 200deg,#9CC6EC 0 50%,#E3E7EC 0 100%)"></div><p>Sin calorías</p><small>Ver lata ›</small></a>
-    <a class="can" href="https://www.redbull.com/es-es/energydrink/products/red-bull-winter-edition" target="_blank" rel="noopener"><span class="badge">Campaña</span><h3><span>Red Bull</span>Winter Edition</h3><div class="disc" style="background:radial-gradient(circle at 35% 30%,#D6EC6B,#9DC33B 70%)"></div><p>Pistacho y frutos rojos</p><small>Ver lata ›</small></a>
-    <a class="can" href="https://www.redbull.com/es-es/energydrink/products/red-bull-yellow-edition" target="_blank" rel="noopener"><h3><span>Red Bull</span>Yellow Edition</h3><div class="disc" style="background:radial-gradient(circle at 35% 30%,#FFF07A,#E9D52A 70%)"></div><p>Sudachi y lima</p><small>Ver lata ›</small></a>
+<section class="drinks sec" id="latas" style="margin-top:56px">
+  <div class="w">
+    <div class="shead" data-r><h2>Energy Drinks</h2><div style="display:flex;gap:14px;align-items:center"><div class="arrows"><button type="button" id="prev" aria-label="Anterior">‹</button><button type="button" id="next" aria-label="Siguiente">›</button></div><a class="pill" href="https://www.redbull.com/es-es/energydrink" target="_blank" rel="noopener">Ver todo ›</a></div></div>
+    <div class="row" id="row">
+      <a class="can" data-r href="https://www.redbull.com/es-es/energydrink/products/red-bull-energy-drink" target="_blank" rel="noopener"><h3><span>Red Bull</span>Energy Drink</h3><img src="img/latas/energy.jpg" alt="Lata Red Bull Energy Drink" loading="lazy"></a>
+      <a class="can" data-r style="--d:.1s" href="https://www.redbull.com/es-es/energydrink/products/red-bull-sugarfree" target="_blank" rel="noopener"><h3><span>Red Bull</span>Sugarfree</h3><img src="img/latas/sugarfree.jpg" alt="Lata Red Bull Sugarfree" loading="lazy"></a>
+      <a class="can" data-r style="--d:.2s" href="https://www.redbull.com/es-es/energydrink/products/red-bull-zero" target="_blank" rel="noopener"><h3><span>Red Bull</span>Zero</h3><img src="img/latas/zero.jpg" alt="Lata Red Bull Zero" loading="lazy"></a>
+      <a class="can" data-r style="--d:.3s" href="https://www.redbull.com/es-es/energydrink/products/red-bull-winter-edition" target="_blank" rel="noopener"><h3><span>Red Bull</span>Winter Edition</h3><img src="img/latas/winter.jpg" alt="Lata Red Bull Winter Edition, sabor pistacho y frutos rojos" loading="lazy"></a>
+      <a class="can" data-r style="--d:.4s" href="https://www.redbull.com/es-es/energydrink/products/red-bull-yellow-edition" target="_blank" rel="noopener"><h3><span>Red Bull</span>Yellow Edition</h3><img src="img/latas/yellow.jpg" alt="Lata Red Bull Yellow Edition, sabor sudachi y lima" loading="lazy"></a>
+    </div>
   </div>
 </section>
 
@@ -125,9 +135,9 @@ img{display:block;max-width:100%}
 @media(max-width:860px){.prize{grid-template-columns:1fr}.pimg{min-height:300px}}
 @media(max-width:520px){.plist li{flex-direction:column;gap:2px}}
 </style>
-<section class="w sec" id="premio" style="padding-top:0">
+<section class="w sec" id="premio">
   <div class="prize">
-    <div class="pcard">
+    <div class="pcard" data-r>
       <p class="tag">El premio</p>
       <h2>Tú pones las ganas. Nosotros, todo lo demás.</h2>
       <p>Una ruta de ascenso de nivel medio para gente en buena forma, aunque nunca haya escalado. El destino y las fechas se anuncian junto al nombre de la persona ganadora.</p>
@@ -140,7 +150,7 @@ img{display:block;max-width:100%}
         <li><b>Pack Winter Edition</b><span>Latas para la subida.</span></li>
       </ul>
     </div>
-    <div class="pimg"><img src="img/amanecer.jpg" alt="Amanecer sobre un mar de nubes y picos nevados" loading="lazy"><div><b>Amanecer en la cima</b>Ruta de nivel medio con guía.</div></div>
+    <div class="pimg" data-r style="--d:.15s"><img src="img/amanecer.jpg" alt="Amanecer sobre un mar de nubes y picos nevados" loading="lazy"><div><b>Amanecer en la cima</b>Ruta de nivel medio con guía.</div></div>
   </div>
 </section>
 
@@ -167,7 +177,7 @@ form .cta{width:100%;min-height:56px;font-size:17px}
 @media(max-width:860px){.insc{grid-template-columns:1fr}.iphoto{min-height:320px}}
 </style>
 <section class="w sec" id="inscripcion" style="padding-top:0">
-  <div class="insc">
+  <div class="insc" data-r>
     <div class="iphoto"><img src="img/lata.jpg" alt="Lata Winter Edition con gotas de hielo" loading="lazy"></div>
     <div class="iform">
       <div id="formwrap">
@@ -204,11 +214,11 @@ form .cta{width:100%;min-height:56px;font-size:17px}
 @media(max-width:800px){.steps{grid-template-columns:1fr}}
 </style>
 <section class="w sec" style="padding-top:0">
-  <h2 class="st">Así funciona</h2>
+  <h2 class="st" data-r>Así funciona</h2>
   <div class="steps">
-    <div class="step"><b>1</b><h3>Inscríbete</h3><p>Nombre, email y fecha de nacimiento. Nada más.</p></div>
-    <div class="step"><b>2</b><h3>Revisa tu email</h3><p>Recibes la bienvenida con tu número de participación.</p></div>
-    <div class="step"><b>3</b><h3>Prepara las botas</h3><p>Sorteamos el viaje al cierre y avisamos a la persona ganadora por email.</p></div>
+    <div class="step" data-r><b>1</b><h3>Inscríbete</h3><p>Nombre, email y fecha de nacimiento. Nada más.</p></div>
+    <div class="step" data-r style="--d:.12s"><b>2</b><h3>Revisa tu email</h3><p>Recibes la bienvenida con tu número de participación.</p></div>
+    <div class="step" data-r style="--d:.24s"><b>3</b><h3>Prepara las botas</h3><p>Sorteamos el viaje al cierre y avisamos a la persona ganadora por email.</p></div>
   </div>
 </section>
 
@@ -230,12 +240,12 @@ form .cta{width:100%;min-height:56px;font-size:17px}
 </style>
 <section class="mas sec" id="mas">
   <div class="w">
-    <h2>Más sobre Red Bull</h2>
+    <h2 data-r>Más sobre Red Bull</h2>
     <div class="news">
-      <a class="nc" href="https://www.redbull.com/es-es/events/red-bull-padel-cross" target="_blank" rel="noopener"><div class="top" style="background:linear-gradient(135deg,#1B2F7A,#DB0A40)">Pádel</div><div class="body"><h3>Red Bull Padel Cross</h3><p>13 de febrero de 2027 · Madrid Arena, España. Entradas a la venta.</p><div class="meta"><span>Evento</span><span>Ver ›</span></div></div></a>
-      <a class="nc" href="https://www.redbull.com/es-es/premier-padel-mexico-major-cronica" target="_blank" rel="noopener"><div class="top" style="background:linear-gradient(135deg,#0A1633,#2EA3D8)">Pádel</div><div class="body"><h3>Entre bastidores: Mexico Major Premier Padel</h3><p>Bea González y Paula Josemaría ganan su primer Major juntas.</p><div class="meta"><span>Crónica</span><span>Leer ›</span></div></div></a>
-      <a class="nc" href="https://www.redbull.com/es-es/max-verstappen-24-horas-de-daytona-de-la-imsa" target="_blank" rel="noopener"><div class="top" style="background:linear-gradient(135deg,#0A1633,#FFC906)">Motor</div><div class="body"><h3>Max Verstappen correrá en las 24 Horas de Daytona</h3><p>El cuatro veces campeón del mundo de F1 salta a la resistencia de la IMSA.</p><div class="meta"><span>Motoring</span><span>Leer ›</span></div></div></a>
-      <a class="nc" href="https://www.redbull.com/es-es/red-bull-bc-one-final-mundial-toronto-2026-cronica" target="_blank" rel="noopener"><div class="top" style="background:linear-gradient(135deg,#DB0A40,#FFC906)">Breaking</div><div class="body"><h3>Syssy y Jet Leg ganan la final mundial del Red Bull BC One</h3><p>La final de Toronto 2026, en un escenario montado en un templo del hockey.</p><div class="meta"><span>Crónica</span><span>Leer ›</span></div></div></a>
+      <a class="nc" data-r style="--d:0.0s" href="https://www.redbull.com/es-es/events/red-bull-padel-cross" target="_blank" rel="noopener"><div class="top" style="background:linear-gradient(135deg,#1B2F7A,#DB0A40)">Pádel</div><div class="body"><h3>Red Bull Padel Cross</h3><p>13 de febrero de 2027 · Madrid Arena, España. Entradas a la venta.</p><div class="meta"><span>Evento</span><span>Ver ›</span></div></div></a>
+      <a class="nc" data-r style="--d:0.1s" href="https://www.redbull.com/es-es/premier-padel-mexico-major-cronica" target="_blank" rel="noopener"><div class="top" style="background:linear-gradient(135deg,#0A1633,#2EA3D8)">Pádel</div><div class="body"><h3>Entre bastidores: Mexico Major Premier Padel</h3><p>Bea González y Paula Josemaría ganan su primer Major juntas.</p><div class="meta"><span>Crónica</span><span>Leer ›</span></div></div></a>
+      <a class="nc" data-r style="--d:0.2s" href="https://www.redbull.com/es-es/max-verstappen-24-horas-de-daytona-de-la-imsa" target="_blank" rel="noopener"><div class="top" style="background:linear-gradient(135deg,#0A1633,#FFC906)">Motor</div><div class="body"><h3>Max Verstappen correrá en las 24 Horas de Daytona</h3><p>El cuatro veces campeón del mundo de F1 salta a la resistencia de la IMSA.</p><div class="meta"><span>Motoring</span><span>Leer ›</span></div></div></a>
+      <a class="nc" data-r style="--d:0.3s" href="https://www.redbull.com/es-es/red-bull-bc-one-final-mundial-toronto-2026-cronica" target="_blank" rel="noopener"><div class="top" style="background:linear-gradient(135deg,#DB0A40,#FFC906)">Breaking</div><div class="body"><h3>Syssy y Jet Leg ganan la final mundial del Red Bull BC One</h3><p>La final de Toronto 2026, en un escenario montado en un templo del hockey.</p><div class="meta"><span>Crónica</span><span>Leer ›</span></div></div></a>
     </div>
     <p class="src">Noticias enlazadas de redbull.com, consultadas el 9 de diciembre de 2026.</p>
   </div>
@@ -254,13 +264,13 @@ form .cta{width:100%;min-height:56px;font-size:17px}
 </style>
 <section class="w sec" id="faq">
   <div class="faq">
-    <div><p class="tag">Bases</p><h2 class="st">Preguntas frecuentes</h2></div>
+    <div data-r><p class="tag">Bases</p><h2 class="st">Preguntas frecuentes</h2></div>
     <div>
-      <details open><summary>¿Quién puede participar?</summary><p>Personas mayores de 18 años con residencia en España. Una participación por persona y email.</p></details>
-      <details><summary>¿Hasta cuándo?</summary><p>Del 15 de diciembre de 2026 al 31 de enero de 2027, a las 23:59.</p></details>
-      <details><summary>¿Cómo se elige a la persona ganadora?</summary><p>Por sorteo aleatorio ante notario en los 7 días siguientes al cierre. Se avisa por email.</p></details>
-      <details><summary>¿Necesito experiencia?</summary><p>No. Es una ruta de nivel medio: basta con buena forma física. El guía y el material van incluidos.</p></details>
-      <details><summary>¿Qué hacéis con mis datos?</summary><p>Solo se usan para gestionar el sorteo y, si lo marcas, para enviarte novedades. Puedes darte de baja desde cualquier email.</p></details>
+      <details open data-r><summary>¿Quién puede participar?</summary><p>Personas mayores de 18 años con residencia en España. Una participación por persona y email.</p></details>
+      <details data-r><summary>¿Hasta cuándo?</summary><p>Del 15 de diciembre de 2026 al 31 de enero de 2027, a las 23:59.</p></details>
+      <details data-r><summary>¿Cómo se elige a la persona ganadora?</summary><p>Por sorteo aleatorio ante notario en los 7 días siguientes al cierre. Se avisa por email.</p></details>
+      <details data-r><summary>¿Necesito experiencia?</summary><p>No. Es una ruta de nivel medio: basta con buena forma física. El guía y el material van incluidos.</p></details>
+      <details data-r><summary>¿Qué hacéis con mis datos?</summary><p>Solo se usan para gestionar el sorteo y, si lo marcas, para enviarte novedades. Puedes darte de baja desde cualquier email.</p></details>
       <p class="sample">Fechas y condiciones de ejemplo para el trabajo de clase.</p>
     </div>
   </div>
@@ -280,6 +290,22 @@ footer p{margin:4px 0 0;max-width:38em}
 </footer>
 
 <script>
+{
+  const els = document.querySelectorAll('[data-r]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el) => io.observe(el));
+  } else els.forEach((el) => el.classList.add('in'));
+  const nav = document.getElementById('nav');
+  const note = document.querySelector('.notice');
+  const onScroll = () => { nav.style.top = (window.scrollY > 30 ? 14 : note.offsetHeight + 12) + 'px'; };
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const row = document.getElementById('row');
+  const step = () => row.querySelector('.can').offsetWidth + 24;
+  document.getElementById('prev').addEventListener('click', () => row.scrollBy({ left: -step(), behavior: 'smooth' }));
+  document.getElementById('next').addEventListener('click', () => row.scrollBy({ left: step(), behavior: 'smooth' }));
+}
 {
   const form = document.getElementById('form');
   const err = document.getElementById('err');
