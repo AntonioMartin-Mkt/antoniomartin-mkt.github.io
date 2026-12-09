@@ -20,6 +20,8 @@
 - [ ] BonaCine: pegar los enlaces de redes en `REDES` (peliculas.js) si se crean perfiles.
 
 ## Catálogo
+- [ ] Red Bull Winter Edition: falta la portada (`trabajos/redbull/portada.jpg`) y las capturas del catálogo.
+- [ ] Red Bull Winter Edition: rellenar `papel` en su `rrhh` (trabajo en pareja).
 - [ ] Cada trabajo nuevo necesita sus capturas en `trabajos/<nombre>/catalogo/` y la lista en `galeria`. Son las piezas que flotan en el árbol.
 
 ## Bloque «Lo que demuestra este trabajo» (Recursos Humanos)

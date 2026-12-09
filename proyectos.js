@@ -83,6 +83,51 @@ const PERFIL = {
 
 const PROYECTOS = [
   {
+    titulo: "Landing del sorteo Red Bull Winter Edition: un viaje para 2 a escalar una montaña",
+    corto: "Red Bull Winter Edition",
+    categoria: "Web",
+    contexto: "Clase",
+    fecha: "2026-12",
+    destacado: true,
+    colores: ["#0B1F4B", "#FFC906", "#F5A623"],
+    resumen: "Landing de captación de una campaña integrada (redes, landing y email) para la Winter Edition de Red Bull: quien se registra entra en el sorteo de un viaje para dos personas a escalar una montaña de nivel medio con todo pagado. Concepto académico, no es una web oficial.",
+    reto: "Conseguir registros de jóvenes de 18 a 34 años y dar a conocer el sabor de temporada, con un premio que encaje con el espíritu de aventura de la marca y respetando que las bebidas energéticas no se dirigen a menores.",
+    solucion: "Diseñé una landing con los colores de la marca (azul, rojo, amarillo y plata) y los detalles en el degradado rojo-ámbar de la lata. El formulario está en la primera pantalla: nombre, email y fecha de nacimiento, con filtro de mayores de 18, aceptación de bases y una casilla opcional de novedades que da permiso para el email de bienvenida. Debajo, el premio como un dorsal de evento, tres pasos para participar, la lata y las bases resumidas.",
+    resultado: "Landing completa y adaptada a móvil, conectada con el carrusel de Instagram y el email de la campaña. Al ser un concepto de clase no guarda datos; los KPI previstos son clics desde Instagram, tasa de conversión de la landing y apertura y clics del email.",
+    herramientas: ["HTML", "CSS", "JavaScript"],
+    familias: ["Web y landing pages", "Captación y RGPD", "Sorteos y concursos"],
+    galeria: [],
+    imagen: "",
+    vista: "web",
+    enlace: "trabajos/redbull/",
+    claves: [
+      { tipo: "Estrategia", titulo: "Una landing con un solo objetivo", donde: ".hero",
+        texto: "Todo lleva al registro. El premio, un viaje para dos a escalar una montaña con todo pagado, conecta con la aventura y el deporte que asociamos a la marca." },
+      { tipo: "Formulario", titulo: "Registro en la primera pantalla", donde: "#registro",
+        texto: "Tres campos y dos casillas. La fecha de nacimiento filtra a los menores de 18, porque las bebidas energéticas no deben dirigirse a ellos. Las bases son obligatorias y las novedades, opcionales: esa casilla es el permiso para el email." },
+      { tipo: "Identidad", titulo: "Colores de la marca y de la lata", donde: ".kick, .bib",
+        texto: "Azul, rojo, amarillo y plata de la marca como base; el degradado rojo-ámbar de la lata Winter Edition en los detalles, para que las tres piezas de la campaña se reconozcan." },
+      { tipo: "Premio", titulo: "El premio como un dorsal", donde: "#premio",
+        texto: "Seis ventajas con icono y un dorsal 001, como en un evento deportivo. Se entiende de un vistazo qué incluye el viaje." },
+      { tipo: "Confianza", titulo: "Pasos y bases resumidas", donde: "#pasos, #bases",
+        texto: "Tres pasos para participar y las bases en desplegables: quién puede participar, plazos, cómo se elige al ganador y qué se hace con los datos." }
+    ],
+    rrhh: {
+      puestos: ["Marketing digital", "Captación de leads", "Diseño web"],
+      tecnicas: [
+        { titulo: "Landing de captación", texto: "Un solo objetivo y el formulario visible al entrar." },
+        { titulo: "Captación con RGPD", texto: "Bases obligatorias y consentimiento comercial aparte y sin marcar." },
+        { titulo: "Segmentación legal", texto: "Filtro de mayores de 18 para un producto que no debe dirigirse a menores." },
+        { titulo: "Campaña integrada", texto: "Mismo mensaje e identidad que el carrusel de Instagram y el email." }
+      ],
+      transversales: [
+        { titulo: "Conocer al público", texto: "Premio pensado para jóvenes que buscan experiencias." },
+        { titulo: "Responsabilidad", texto: "Aviso de consumo responsable y de proyecto académico." }
+      ],
+      aporta: "Puedo diseñar y programar una landing de sorteo que capte registros cumpliendo las normas de protección de datos y de público."
+    }
+  },
+  {
     titulo: "BonaCine: web del cine de Bonares y landing de su tarjeta de residente",
     corto: "BonaCine",
     categoria: "Web",
