@@ -188,7 +188,7 @@ form .cta{width:100%;min-height:56px;font-size:17px}
           <div class="fld"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="given-name"></div>
           <div class="fld"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
           <div class="fld"><label for="nac">Fecha de nacimiento</label><input id="nac" name="nac" type="date"></div>
-          <label class="chk" for="bases"><input type="checkbox" id="bases"><span>Tengo 18 años o más y acepto las <a href="#faq">bases del sorteo</a> y la política de privacidad.</span></label>
+          <label class="chk" for="bases"><input type="checkbox" id="bases"><span>Tengo 18 años o más y acepto las <a href="legal.html#bases" target="_blank">bases del sorteo</a> y la <a href="legal.html#privacidad" target="_blank">política de privacidad</a>.</span></label>
           <label class="chk" for="news"><input type="checkbox" id="news"><span>Quiero recibir novedades de Winter Edition por email. Opcional.</span></label>
           <p class="err" id="err" role="alert"></p>
           <button class="cta" type="submit">Entrar en el sorteo</button>
@@ -289,15 +289,56 @@ form .cta{width:100%;min-height:56px;font-size:17px}
 </section>
 
 <style>
-footer{background:#fff;border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:36px 0}
-.fgrid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}
-footer b{color:var(--ink)}
-footer p{margin:4px 0 0;max-width:38em}
+.foot{background:#000C24;color:#B4BDD0;font-size:15px}
+.ftop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-block:48px 36px;border-bottom:1px solid rgba(255,255,255,.12)}
+.fmark{display:grid;line-height:1;color:#fff;text-decoration:none}
+.fmark b{font:700 11px Jost,sans-serif;letter-spacing:.06em}
+.fmark span{font:700 38px/0.95 "Roboto Slab",Georgia,serif;color:transparent;-webkit-text-stroke:1.4px #fff;letter-spacing:.02em}
+.ftop p{margin:0;max-width:30em;color:#D5DBE7}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding-block:40px}
+.fcols h3{color:#fff;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fcols a{color:#B4BDD0;text-decoration:none}
+.fcols a:hover{color:#fff;text-decoration:underline}
+.soc{display:flex;flex-wrap:wrap;gap:10px}
+.soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);color:#fff;transition:background .2s,border-color .2s}
+.soc a:hover{background:var(--red);border-color:var(--red)}
+.soc svg{width:20px;height:20px}
+.soc+p{margin:14px 0 0;font-size:13px}
+.caf{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:12px;background:rgba(255,201,6,.1);border:1px solid rgba(255,201,6,.35);color:#F2E3A6;font-size:14px;line-height:1.5}
+.caf b{color:var(--yel)}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-block:24px 40px;font-size:13px;color:#8F9BB3}
+.fbot p{margin:0;max-width:62em}
+@media(max-width:900px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fcols{grid-template-columns:1fr}}
 </style>
-<footer>
-  <div class="w fgrid">
-    <div><b>Sorteo Winter Edition</b><p>Proyecto 1X02 «Una campaña, tres piezas». Marketing Digital, IES Las Salinas (San Fernando).</p></div>
-    <p>Trabajo académico sin relación con Red Bull GmbH. Las marcas pertenecen a sus propietarios. Contiene cafeína: consumo responsable, no recomendada para menores.</p>
+<footer class="foot">
+  <div class="w">
+    <div class="ftop">
+      <a class="fmark" href="#top" aria-label="The Winter Edition, volver arriba"><b>THE</b><span>WINTER</span><b>EDITION</b></a>
+      <p>Sorteo de un viaje para dos personas a escalar una montaña de nivel medio. Inscripción hasta el 31 de enero de 2027.</p>
+      <a class="cta" href="#inscripcion">Participa</a>
+    </div>
+    <div class="fcols">
+      <div><h3>La campaña</h3><ul><li><a href="#premio">El premio</a></li><li><a href="#inscripcion">Inscripción</a></li><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#latas">Energy Drinks</a></li></ul></div>
+      <div><h3>Legal</h3><ul><li><a href="legal.html#aviso">Aviso legal</a></li><li><a href="legal.html#privacidad">Política de privacidad</a></li><li><a href="legal.html#cookies">Política de cookies</a></li><li><a href="legal.html#bases">Bases legales del sorteo</a></li><li><a href="legal.html#accesibilidad">Accesibilidad</a></li></ul></div>
+      <div><h3>Red Bull</h3><ul><li><a href="https://www.redbull.com/es-es/" target="_blank" rel="noopener">redbull.com ↗</a></li><li><a href="https://www.redbull.com/es-es/energydrink" target="_blank" rel="noopener">Energy Drinks ↗</a></li><li><a href="https://www.redbull.com/es-es/events" target="_blank" rel="noopener">Eventos ↗</a></li><li><a href="https://www.redbull.com/es-es/support-hub" target="_blank" rel="noopener">Soporte y contacto ↗</a></li></ul></div>
+      <div><h3>Síguenos</h3>
+        <div class="soc">
+          <a href="https://www.instagram.com/redbull/" target="_blank" rel="noopener" aria-label="Instagram de Red Bull"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.tiktok.com/@redbull" target="_blank" rel="noopener" aria-label="TikTok de Red Bull"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg></a>
+          <a href="https://www.youtube.com/@redbull" target="_blank" rel="noopener" aria-label="YouTube de Red Bull"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+          <a href="https://x.com/redbull" target="_blank" rel="noopener" aria-label="X de Red Bull"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.4 21H2.3l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a href="https://www.facebook.com/RedBull" target="_blank" rel="noopener" aria-label="Facebook de Red Bull"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21z"/></svg></a>
+        </div>
+        <p>Perfiles oficiales globales de la marca.</p>
+      </div>
+    </div>
+    <div class="caf" role="note"><span><b>Contenido elevado de cafeína (32 mg/100 ml).</b> No recomendado para niños ni para mujeres embarazadas o en periodo de lactancia. No mezclar con alcohol. Consume con moderación y como parte de una dieta variada y un estilo de vida saludable.</span></div>
+    <div class="fbot">
+      <p>© 2026 Antonio José Martín Pérez · Proyecto académico 1X02 «Una campaña, tres piezas», Marketing Digital, IES Las Salinas (San Fernando). Red Bull, Winter Edition y sus logotipos son marcas de Red Bull GmbH; este sitio no está afiliado ni patrocinado por Red Bull. El formulario no guarda ni envía datos.</p>
+      <p>Este sitio no usa cookies.</p>
+    </div>
   </div>
 </footer>
 
