@@ -150,14 +150,18 @@ img{display:block;max-width:100%}
         <li><b>Pack Winter Edition</b><span>Latas para la subida.</span></li>
       </ul>
     </div>
-    <div class="pimg" data-r style="--d:.15s"><img src="img/amanecer.jpg" alt="Amanecer sobre un mar de nubes y picos nevados" loading="lazy"><div><b>Amanecer en la cima</b>Ruta de nivel medio con guía.</div></div>
+    <div class="pimg" data-r style="--d:.15s"><img src="img/premio.jpg" alt="Persona volando con traje de alas sobre el mar" loading="lazy" style="object-position:0% 75%"><div><b>Vive tu aventura</b>Ruta de nivel medio con guía, todo pagado.</div></div>
   </div>
 </section>
 
 <style>
 .insc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:var(--card);border-radius:20px;overflow:hidden}
 .iphoto{position:relative;min-height:560px;background:var(--night)}
-.iphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.iphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 6s ease}
+.iphoto img.on{opacity:1;transform:scale(1)}
+.dots{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:8px;z-index:1}
+.dots i{width:28px;height:4px;border-radius:2px;background:rgba(255,255,255,.45);transition:background .4s}
+.dots i.on{background:#fff}
 .iform{padding:clamp(28px,5vw,64px)}
 .iform h2{font-size:clamp(32px,3.8vw,48px);font-weight:800;text-transform:uppercase}
 .iform .intro{color:var(--mute);margin:10px 0 28px}
@@ -178,7 +182,14 @@ form .cta{width:100%;min-height:56px;font-size:17px}
 </style>
 <section class="w sec" id="inscripcion" style="padding-top:0">
   <div class="insc" data-r>
-    <div class="iphoto"><img src="img/lata.jpg" alt="Lata Winter Edition con gotas de hielo" loading="lazy"></div>
+    <div class="iphoto" id="slides">
+      <img class="on" src="img/insc/1.jpg" alt="Campamento con tiendas de colores en la nieve al pie de un pico nevado al amanecer" style="object-position:50% 40%">
+      <img src="img/insc/2.jpg" alt="Piloto de motocross saltando en el aire" loading="lazy" style="object-position:50% 50%">
+      <img src="img/insc/3.jpg" alt="Ciclista en plena carrera" loading="lazy" style="object-position:45% 40%">
+      <img src="img/insc/4.jpg" alt="Pareja celebrando con un trofeo de primer puesto" loading="lazy" style="object-position:50% 30%">
+      <img src="img/insc/5.jpg" alt="Piloto con casco dentro de un monoplaza" loading="lazy" style="object-position:50% 35%">
+      <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    </div>
     <div class="iform">
       <div id="formwrap">
         <p class="tag">Inscripción</p>
@@ -349,6 +360,11 @@ form .cta{width:100%;min-height:56px;font-size:17px}
     const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
     els.forEach((el) => io.observe(el));
   } else els.forEach((el) => el.classList.add('in'));
+  const sl = document.getElementById('slides');
+  if (sl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const imgs = sl.querySelectorAll('img'), dots = sl.querySelectorAll('.dots i'); let k = 0;
+    setInterval(() => { imgs[k].classList.remove('on'); dots[k].classList.remove('on'); k = (k + 1) % imgs.length; imgs[k].classList.add('on'); dots[k].classList.add('on'); }, 4000);
+  }
   const nav = document.getElementById('nav');
   const note = document.querySelector('.notice');
   const onScroll = () => { nav.style.top = (window.scrollY > 30 ? 14 : note.offsetHeight + 12) + 'px'; };
